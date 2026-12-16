@@ -1,0 +1,18 @@
+Card sounds adapted from two CC0 1.0 collections
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Brian MacIntosh (BMacZero) — Playing Card Sounds, shuffle.wav
+https://opengameart.org/content/playing-card-sounds
+
+Kenney Vleugels — Casino Audio 1.1, card-place, card-slide, card-shove and card-fan
+https://kenney.nl/assets/casino-audio
+
+Trimmed, faded, level matched and combined into table.wav.
+
+Rezonasaur voice (audio/rezo-*.mp3)
+Original English lines synthesized using Microsoft en-US-AnaNeural via edge-tts.
+See rezo_voice.py for scripts and FFmpeg processing. Verify provider redistribution terms before commercial publication.
+
+Mandarin and Brazilian Portuguese speech synthesized through edge-tts. The cast and original scripts are in locale_voices.py. Confirm distribution rights with the speech provider before commercial release.
+
+Brazil tour music arrangements are original procedural compositions. The contextual voices use Microsoft neural synthesis through edge-tts. See journey_audio.py and locale_voices.py for cast and script details.

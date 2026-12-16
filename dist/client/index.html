@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  /><meta name="theme-color" content="#042d36" /><link
+    rel="manifest"
+    href="app.webmanifest"
+  /><link rel="apple-touch-icon" href="dino192.png" /><title>Truco Brazil</title
+  ><link rel="stylesheet" href="style.css" />
+  <link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="bay.webp" fetchpriority="high">
+  <link rel="stylesheet" href="premium.css" /><link rel="stylesheet" href="journey.css" />
+  <link rel="preload" as="image" href="poses.webp" />
+  <link rel="stylesheet" href="poses.css"/><link rel="stylesheet" href="online.css"/>
+  <link rel="preload" as="image" href="rezo-wave.jpg"/>
+  <!-- Silhouettes in the original 2048px photo coordinates. -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="wave-cut" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M725 931 C758 850 695 623 753 471 C830 257 1014 203 1210 209 C1447 213 1611 318 1610 551 Q1612 792 1401 810 Q1368 946 1317 1043 C1450 1110 1540 1276 1484 1389 L1547 1422 Q1558 1353 1634 1358 Q1688 1351 1723 1358 Q1736 1366 1724 1408 C1822 1347 1790 1484 1772 1511 Q1724 1683 1618 1783 C1528 1845 1368 1656 1219 1698 L1055 1756 Q1004 1930 820 1835 Q729 1797 679 1698 L537 1713 C606 1787 369 1814 304 1712 C224 1568 506 1463 644 1357 L658 1206 Q660 1183 625 1162 Q427 1062 341 848 C306 782 249 624 370 699 C323 590 423 556 464 674 C445 543 539 544 575 691 C619 638 696 660 652 746 Q622 816 654 881 Q679 911 725 931Z"/>
+      </clipPath>
+      <clipPath id="wave-body" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M0 0H2048V1340H1500V2048H0V1080H430C345 970 476 777 626 843L704 910V0Z"/>
+      </clipPath>
+      <clipPath id="wave-arm" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M200 470H686V895C704 1065 488 1146 382 997H200Z"/>
+      </clipPath>
+      <clipPath id="card-grip" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M1502 1285Q1420 1134 1280 1185C1216 1201 1208 1250 1263 1267Q1198 1300 1242 1366Q1226 1430 1284 1459Q1303 1539 1413 1496L1500 1440Z"/>
+      </clipPath>
+      <clipPath id="chin-paw" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M739 1019 Q718 923 762 846 Q787 807 835 819 Q886 788 933 838 Q982 830 1000 883 Q1010 908 998 944 Q1028 1063 999 1164 Q945 1356 790 1340 Q659 1327 647 1208 Q644 1123 739 1019Z"/>
+      </clipPath>
+      <clipPath id="think-cut" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00048828125)" d="M618 1402 Q622 1323 642 1220 C609 1135 701 1054 690 901 C684 781 625 635 688 475 C763 291 956 228 1184 226 C1432 224 1578 349 1579 586 Q1578 733 1488 782 C1480 860 1373 918 1293 939 Q1271 974 1270 1006 C1441 1075 1581 1196 1625 1312 Q1638 1391 1583 1428 C1623 1561 1535 1684 1390 1750 Q1290 1863 1011 1741 C886 1748 852 1831 712 1708 C535 1700 356 1625 316 1467 C301 1402 334 1402 400 1428 Q525 1463 618 1402Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <main>
+    <img id="rio" src="bay.webp" alt="Truco Brazil" fetchpriority="high" />
+    <div id="screen"></div>
+    <dialog></dialog>
+  </main>
+  <script src="cards.js"></script>
+  <script src="guide.js"></script>
+  <script src="tutorial.js"></script>
+  <script src="presentation.js"></script>
+  <script src="mascot.js"></script>
+  <script src="locale.js"></script>
+  <script src="journey.js"></script>
+  <script src="game.js"></script>
+<script src="online.js"></script></html>

@@ -1,0 +1,25 @@
+{
+  "name": "truco-mobile",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test-rooms.mjs && node test-ffa.mjs",
+    "start": "node serve-online.mjs",
+    "test:rooms": "node test-rooms.mjs",
+    "test:friends": "node check-online.cjs",
+    "test:ffa": "node test-ffa.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1"
+  }
+}

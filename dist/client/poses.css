@@ -1,0 +1,234 @@
+.wave-art,
+.think-art {
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: center/contain no-repeat;
+}
+.wave-art {
+  background-image: url(rezo-wave.jpg);
+  clip-path: url(#wave-cut);
+}
+.think-art {
+  background-image: url(rezo-think.jpg);
+  clip-path: url(#think-cut);
+}
+.hello {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(-8% 0 0);
+  opacity: 0;
+}
+/* Keep the wrist pivot and card contact point in the same square as the original photo. */
+.mascot {
+  --size-wave: min(116cqw, 51cqh);
+  --origin-wave: calc(48cqw - var(--size-wave) * 0.52);
+}
+.hello i {
+  position: absolute;
+  width: var(--size-wave);
+  aspect-ratio: 1;
+  left: var(--origin-wave);
+  top: 2%;
+  translate: 0 -10%;
+}
+.wave-body {
+  clip-path: url(#wave-body);
+}
+.wave-arm {
+  clip-path: url(#wave-arm);
+  transform-origin: 26% 46%;
+  mask-image: linear-gradient(152deg, black 44%, transparent 53%);
+}
+.grip i {
+  clip-path: url(#card-grip);
+}
+.waving .grip {
+  filter: drop-shadow(-0.45cqw -0.25cqw 0.5cqw #51200666);
+}
+.mascot .fan-cards {
+  top: 34%;
+  left: 68%;
+  height: 39%;
+  width: 14%;
+}
+.mascot .paw {
+  clip-path: ellipse(7% 11% at 75% 74%);
+}
+.waving .hello {
+  opacity: 1;
+}
+.waving :is(.dino, .paw) {
+  opacity: 0;
+}
+.waving:after {
+  left: 39%;
+  top: -4%;
+}
+.waving .fan-cards {
+  left: calc(var(--origin-wave) + var(--size-wave) * 0.617);
+  top: calc(2% + var(--size-wave) * 0.338);
+  width: calc(var(--size-wave) * 0.112);
+  height: calc(var(--size-wave) * 0.205);
+  transform: rotate(9deg);
+  transform-origin: 50% 95%;
+  animation: none;
+}
+.your-seat .think-art {
+  position: absolute;
+  width: 180%;
+  left: -47%;
+  top: -16%;
+  opacity: 0;
+  background: none;
+  clip-path: none;
+}
+/* All three layers share the original photo coordinates. The face stays rigid. */
+.your-seat .think-art::before,
+.your-seat .think-art::after,
+.chin-paw {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(rezo-think.jpg) center/contain no-repeat;
+  clip-path: url(#think-cut);
+}
+.your-seat .think-art::before {
+  transform-origin: 46% 46%;
+}
+.your-seat .think-art::after {
+  mask-image: linear-gradient(transparent 46%, black 53%);
+}
+.chin-paw {
+  z-index: 1;
+  clip-path: url(#chin-paw);
+  transform-origin: 39% 62%;
+  mask-image: linear-gradient(black 47%, transparent 61%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .your-seat.thinking:not([data-reaction]) .think-art::before {
+    animation: consider 4.4s ease-in-out infinite;
+  }
+  .your-seat.thinking:not([data-reaction]) .chin-paw {
+    animation: chin-tap 4.4s ease-in-out infinite;
+  }
+  @keyframes consider {
+    0%,
+    100% {
+      transform: none;
+    }
+    19% {
+      transform: rotate(5deg) translateY(0.6%);
+    }
+    39% {
+      transform: rotate(4deg);
+    }
+    68% {
+      transform: rotate(-2deg);
+    }
+    81% {
+      transform: rotate(-1deg) translateY(0.5%);
+    }
+  }
+  @keyframes chin-tap {
+    0%,
+    6%,
+    22%,
+    37%,
+    67%,
+    85%,
+    100% {
+      transform: none;
+    }
+    14%,
+    76% {
+      transform: translateY(-3.3%) rotate(4deg);
+    }
+    29% {
+      transform: translateY(-2.6%) rotate(3deg);
+    }
+  }
+}
+.your-seat.thinking:not([data-reaction]) span {
+  opacity: 0;
+}
+.your-seat.thinking:not([data-reaction]) .think-art {
+  opacity: 1;
+}
+.title-pose {
+  width: 14cqw;
+  display: inline-block;
+  vertical-align: middle;
+  margin: -2cqw 1cqw -1cqw -3cqw;
+}
+.medal-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #afffee;
+  font: 3.9cqw L;
+  gap: 1cqw;
+}
+.medal-note i {
+  width: 13cqw;
+  margin: -1.6cqw 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hello,
+  .mascot .dino,
+  .mascot .paw,
+  .your-seat .think-art,
+  .your-seat span {
+    transition: opacity 0.16s ease-in-out;
+  }
+  .mascot .fan-cards {
+    transition:
+      left 0.26s ease,
+      top 0.26s ease,
+      width 0.26s ease,
+      height 0.26s ease,
+      transform 0.26s ease;
+  }
+  .waving .wave-arm {
+    animation: hand-wave 1.45s ease-in-out both;
+  }
+  @keyframes hand-wave {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    18% {
+      transform: rotate(17deg);
+    }
+    37% {
+      transform: rotate(-9deg);
+    }
+    56% {
+      transform: rotate(16deg);
+    }
+    76% {
+      transform: rotate(-6deg);
+    }
+    90% {
+      transform: rotate(6deg);
+    }
+  }
+
+  .medal-note i,
+  .title-pose.wave-art {
+    animation: rezo-welcome 1.35s ease-in-out;
+  }
+  @keyframes rezo-welcome {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    30% {
+      transform: rotate(-3deg) translateY(-1%);
+    }
+    65% {
+      transform: rotate(1deg);
+    }
+  }
+}
