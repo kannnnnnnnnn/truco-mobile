@@ -92,9 +92,8 @@ const online = (() => {
         text(
           "2v2 preference only|仅限双人组队模式|Preferência apenas para 2v2",
         ) +
-        '</small><div id="neterror"></div>' +
-        btn(text("Back|返回|Voltar"), "online.close()") +
-        "</div>",
+        '</small><div id="neterror"></div></div>',
+      "online.close()",
     );
     $("#alias").value = localStorage.trucoName || "";
     $("#pin").value = invite;
@@ -420,8 +419,8 @@ const online = (() => {
           "online.saveLook()",
           "gold",
         ) +
-        btn(text("Back|返回|Voltar"), "online.openPanel()") +
         '<div id="neterror"></div></div>',
+      "online.openPanel()",
     );
   }
   function swapSound(accept, melody) {
@@ -480,7 +479,7 @@ const online = (() => {
       btn(
         text("Accept|接受|Aceitar"),
         "online.send('exchange','" + w.id + "')",
-        "gold",
+        "gold positive",
       ) +
       "</div>";
     for (const button of box.querySelectorAll("button")) {
@@ -562,7 +561,7 @@ const online = (() => {
                 ? "✓ " + text("Ready · Undo|已准备 · 取消|Pronto · Desfazer")
                 : text("Ready up|准备|Estou pronto"),
               "online.send('ready'," + !ready + ")",
-              ready ? "readytoggle secondary" : "readytoggle gold",
+              ready ? "readytoggle secondary" : "readytoggle gold positive",
             )) +
       (n < 4 ? inviteButton() : "") +
       (ready && !go && n > 1
@@ -1006,13 +1005,9 @@ const online = (() => {
             : text("Mute reactions|关闭表情|Silenciar reações"),
           "online.toggleChats()",
         ) +
-        btn(
-          text("Return to table|返回牌桌|Voltar à mesa"),
-          "modal.close()",
-          "gold",
-        ) +
         finishFX.hapticButton()+leaveButton() +
         '<div id="neterror"></div></div>',
+      "modal.close()",
     );
   }
   function leave() {
@@ -1040,7 +1035,7 @@ const online = (() => {
       lookPic(state.me) +
       '<p id="leaveDetail">' +
       detail +
-      '</p><div class="netmenu clubtools"><button class="gold stay">' +
+      '</p><div class="netmenu clubtools"><button class="secondary stay">' +
       text("Stay|留下|Ficar") +
       '</button><button class="exitTable confirmExit">' +
       text("Leave|离开|Sair") +
@@ -1273,7 +1268,7 @@ const online = (() => {
           action(
             special ? "Play for 3|打3分|Jogar por 3" : "Accept|接受|Aceitar",
             "accept",
-            "gold",
+            "gold positive",
           );
       if (special && respond) {
         $(".pile").innerHTML =
@@ -1309,7 +1304,7 @@ const online = (() => {
               "|Pedir " +
               amounts[amounts.indexOf(stake) + 2],
         "raise",
-        mine ? "gold" : "secondary",
+        (mine ? "gold" : "secondary") + " wager bet" + amounts[amounts.indexOf(stake) + (mine ? 1 : 2)],
       );
     if (phase === "accepted") {
       message = text("Accepted!|接受！|Aceito!") + " · " + stake;

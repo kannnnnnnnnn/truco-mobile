@@ -259,3 +259,534 @@ dialog:has(.spotlight) {
 .lite .seatpic {
   filter: none;
 }
+
+/* Home controls */
+.lagoon {
+  position: absolute;
+  inset: 52% 0 0;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent, #00294162 24%, #002439c9 72%, #001a32ed),
+    radial-gradient(ellipse at center, #04517282, transparent 72%);
+}
+#screen .passport {
+  left: 8%;
+  width: 84%;
+  gap: 1.5cqw;
+  padding: 0 2.3cqw;
+  background: linear-gradient(#105675, #07334e 54%, #03263f);
+  box-shadow:
+    inset 0 0.65cqw #ffffff35,
+    0 0.8cqw #552e18,
+    0 1.4cqw 2.2cqw #00152580;
+}
+.passport b {
+  padding: 1.2cqw 1.7cqw;
+  border-radius: 5cqw;
+  background: #001c33;
+  box-shadow: 0 0.3cqw #9cfbff44;
+}
+.passport span {
+  width: 41cqw;
+  text-align: left;
+  font-size: 3.8cqw;
+}
+.passport small {
+  float: right;
+  font: 3.2cqw L;
+  color: #a8fff3;
+}
+.passport i {
+  clear: both;
+  box-shadow: 0 0.3cqw #98efff44;
+}
+.passport i,
+.passport em {
+  height: 1.5cqw;
+}
+.passport em {
+  background: linear-gradient(#dcffc4, #22efce 60%, #00b5ad);
+  transform-origin: left;
+}
+#screen:has(.friends) :is(.play, .friends) {
+  width: 84%;
+  left: 8%;
+  border-radius: 4.8cqw;
+}
+#screen:has(.friends) .play {
+  height: 9.15%;
+  font-size: 7.2cqw;
+}
+.startLabel {
+  line-height: 1;
+  display: grid;
+  gap: 0.5cqw;
+}
+.startLabel small {
+  font: 3.6cqw/1 L;
+  color: #703807;
+  letter-spacing: 0.02cqw;
+  text-shadow: 0 0.24cqw #fff28b;
+}
+#screen .play .pack {
+  left: 7%;
+  --w: 8cqw;
+}
+#screen .friends {
+  background: linear-gradient(#48e4c3, #07ada9 49%, #008c91 51%, #00677a);
+  box-shadow:
+    inset 0 0.7cqw #ffffff8c,
+    inset 0 -0.8cqw #005768,
+    0 1.1cqw #00283e,
+    0 2cqw 2.5cqw #0018279c;
+  border-color: #aaffed;
+}
+.friends svg,
+footer .icon {
+  filter: drop-shadow(0 0.5cqw 0.3cqw #00203766);
+}
+#screen:has(.friends) footer {
+  left: 8%;
+  right: 8%;
+  bottom: clamp(2.6%, env(safe-area-inset-bottom), 4%);
+  height: 7.6%;
+}
+#screen footer button {
+  height: 100%;
+  padding: 0;
+  font-size: 4.8cqw;
+  border-radius: 4cqw;
+  background: linear-gradient(#165775, #082b49);
+  border-color: #72cddd;
+  box-shadow:
+    inset 0 0.65cqw #ffffff35,
+    0 1cqw #00162d,
+    0 1.4cqw 2cqw #00152788;
+}
+#screen footer button:first-child {
+  width: 49cqw;
+}
+#screen footer button:last-child {
+  width: 32cqw;
+}
+#screen header .circle[aria-pressed="false"] {
+  background: linear-gradient(#823f4b, #431f37);
+  border-color: #ffbd96;
+}
+.audioNote {
+  position: absolute;
+  right: 0;
+  top: 125%;
+  padding: 1.6cqw 3cqw;
+  border-radius: 5cqw;
+  background: #032741f5;
+  color: #fff5cb;
+  font: 4cqw L;
+  pointer-events: none;
+}
+#screen:has(.friends) :is(button, .language):focus-visible,
+.language:focus-within {
+  outline: 0.7cqw solid #fff;
+  outline-offset: 0.75cqw;
+}
+#screen:has(.friends)
+  :is(.friends, .passport, footer button, .play, .circle):active {
+  filter: brightness(1.15);
+  transform: translateY(0.7cqw) scale(0.97);
+  transition-duration: 55ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #screen:has(.friends) :is(.passport, .play, .friends, footer) {
+    animation: menuLift 0.38s cubic-bezier(0.22, 0.86, 0.28, 1.15) backwards;
+  }
+  #screen:has(.friends) .play {
+    animation-delay: 45ms;
+  }
+  #screen:has(.friends) .friends {
+    animation-delay: 90ms;
+  }
+  #screen:has(.friends) footer {
+    animation-delay: 135ms;
+  }
+  .passport em {
+    animation: fillLevel 0.64s 0.2s ease-out backwards;
+  }
+  .audioNote {
+    animation: confirmSound 1.3s both;
+  }
+  .play .pack .card {
+    transition:
+      rotate 0.18s,
+      scale 0.18s;
+  }
+  .play:active .pack .card:first-child {
+    rotate: -32deg;
+  }
+  .play:active .pack .card:last-child {
+    rotate: 37deg;
+  }
+  .play:active .pack .card:nth-child(2) {
+    scale: 1.12;
+  }
+  .play .arrow {
+    animation: beckon 5s 1.5s infinite;
+  }
+  @keyframes menuLift {
+    from {
+      translate: 0 2.5cqw;
+      opacity: 0.4;
+    }
+  }
+  @keyframes fillLevel {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes confirmSound {
+    0%,
+    100% {
+      opacity: 0;
+      translate: 0 -1cqw;
+    }
+    12%,
+    81% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes beckon {
+    0%,
+    16%,
+    100% {
+      transform: none;
+    }
+    8% {
+      transform: translateX(0.9cqw);
+    }
+  }
+}
+#screen footer button {
+  position: relative;
+}
+#screen:lang(pt) footer button:first-child {
+  width: 44cqw;
+}
+#screen:lang(pt) footer button:last-child {
+  width: 37cqw;
+}
+#screen:lang(pt) footer button {
+  font-size: 4.5cqw;
+}
+#screen:lang(zh) header .language {
+  width: 26cqw;
+  white-space: nowrap;
+}
+#screen header :is(.language, .circle) {
+  min-height: 40px;
+}
+#screen header .circle {
+  min-width: 40px;
+}
+.menuPulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.passport i.menuPulse {
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Keep action meaning independent of language and layout. */
+:root {
+  --navy: linear-gradient(#17516a, #103b55 52%, #072b44);
+  --aqua: linear-gradient(#37decf, #00bdb5 47%, #00878a 51%, #006570);
+  --accept: linear-gradient(#65eeb0, #16c784 47%, #079960 52%, #00714d);
+  --risk: linear-gradient(#ed6474, #d94355 48%, #b42c45 52%, #91243d);
+  --call: linear-gradient(#ffb446, #ff791f 48%, #ee5a0b 51%, #cb4306);
+  --six: linear-gradient(#ff9a59, #ff572f 48%, #d53713 51%, #a9250b);
+  --nine: linear-gradient(#ff6a89, #eb1744 48%, #c50d3a 51%, #8a0b33);
+  --twelve: linear-gradient(#be88ff, #8940dd 48%, #682aaa 51%, #43116f);
+}
+#screen .passport {
+  border-color: #76c7ca99;
+  background: #062d46ed;
+  box-shadow:
+    inset 0 0.45cqw #ffffff30,
+    0 0.7cqw 1cqw #001f35ad;
+}
+#screen .passport em {
+  background: linear-gradient(#7afcc1, #16c784);
+}
+#screen .friends {
+  background: linear-gradient(#12b6b5, #008c93 50%, #006979);
+  border-color: #7ceae6;
+  box-shadow:
+    inset 0 0.45cqw #fff5,
+    0 0.9cqw #00273a,
+    0 1.5cqw 2cqw #00243899;
+}
+#screen footer button,
+#screen header .circle[aria-pressed="false"] {
+  border-color: #81bdcd99;
+  background: #072b44ed;
+  box-shadow:
+    inset 0 0.45cqw #fff3,
+    0 0.75cqw #00192d;
+}
+#screen header .circle[aria-pressed="false"] {
+  color: #bbd2df;
+}
+#screen .play .arrow {
+  animation: none;
+}
+#screen .play {
+  border-color: #fff6ba;
+}
+.netmenu .modePick button[aria-pressed="true"] {
+  background: linear-gradient(#54e8d8, #00bdb5);
+  color: #002f3c;
+  text-shadow: none;
+  box-shadow:
+    inset 0 0 0 0.45cqw #b2fff1,
+    0 0.55cqw #006565;
+}
+.netmenu button.exitTable:not(.confirmExit) {
+  background: #06253a;
+  color: #ffb4af;
+  border-color: #e88182;
+  box-shadow: 0 0.7cqw #001c2e;
+  font-size: 4.35cqw;
+  text-shadow: none;
+}
+.netmenu button.inviteFriends {
+  background: var(--aqua);
+  border-color: #87fff5;
+}
+.netmenu button.inviteFriends:not(.priority),
+.netmenu button.readytoggle.secondary,
+.netmenu button.stay {
+  background: var(--navy);
+  color: #dcffff;
+  border-color: #64bbc5;
+  box-shadow:
+    inset 0 0.4cqw #fff3,
+    0 0.8cqw #001d32;
+  text-shadow: none;
+}
+button.priority {
+  outline: 0.4cqw solid #fff8;
+  outline-offset: 0.3cqw;
+}
+:is(dialog, #screen)
+  button:is(.wager, .positive, .danger:not(.exitTable), .confirmExit) {
+  border: 0.48cqw solid var(--trim, #ffbe78);
+  border-radius: 3.6cqw;
+  color: var(--ink, #fff);
+  text-shadow: 0 0.37cqw var(--shade, #63210988);
+  background: var(--surface);
+  box-shadow:
+    inset 0 0.55cqw #fff5,
+    inset 0 -0.65cqw #0002,
+    0 0.96cqw var(--base, #612107),
+    0 1.55cqw 1.7cqw #0018286b;
+}
+button.positive {
+  --surface: var(--accept);
+  --base: #004638;
+  --trim: #a0ffcb;
+  --shade: #004332;
+  --ink: white;
+}
+button:is(.danger:not(.exitTable), .confirmExit) {
+  --surface: var(--risk);
+  --base: #67172b;
+  --trim: #ff9f9f;
+  --shade: #630723;
+}
+button.bet3 {
+  --surface: var(--call);
+  --ink: #411900;
+  --shade: #ffbc67;
+}
+button.bet6 {
+  --surface: var(--six);
+  --trim: #ffb28b;
+}
+button.bet9 {
+  --surface: var(--nine);
+  --trim: #ff99ae;
+  --base: #55071b;
+}
+button.bet12 {
+  --surface: var(--twelve);
+  --trim: #ffdf82;
+  --ink: #fff2bf;
+  --base: #361050;
+}
+:is(.actions, dialog) button:is(.wager, .positive, .stay)::after {
+  display: none;
+}
+#screen .actions .wager:only-child:not(.guided-raise) {
+  flex: 0 1 66%;
+  font-size: 5.6cqw;
+}
+#screen .actions:has(.positive) button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.5cqw;
+  letter-spacing: 0;
+}
+#screen .actions:has(.positive) button::before {
+  display: inline-block;
+  margin-right: 0.65cqw;
+  font: bold 3.8cqw system-ui;
+}
+.actions .positive:before {
+  content: "✓";
+}
+.actions .danger:before {
+  content: "×";
+}
+.actions:has(.positive) .wager:before {
+  content: "↑";
+}
+#screen .actions:has(.positive) button:lang(pt) {
+  font-size: 4.1cqw;
+}
+#screen:not(:has(.coach:not([hidden]))) .hand.ready button:enabled > .card {
+  top: -0.9cqw;
+  outline: 0.47cqw solid #ffdf86;
+  box-shadow:
+    0 0.95cqw #b08851,
+    0 2cqw 2cqw #00192880,
+    0 0 2.4cqw #ffc94c66;
+}
+#screen:has(.hand.ready):not(:has(.coach:not([hidden]))) .status:not(:empty) {
+  background: #fff2bf;
+  color: #46300c;
+  text-shadow: none;
+  border-color: #ffc52e;
+  box-shadow: 0 0.6cqw #94641d;
+}
+#screen:has(.hand.ready) .your-seat div,
+.active .face {
+  outline: 0.65cqw solid #ffcf50;
+  outline-offset: 0.45cqw;
+}
+#nettime.urgent {
+  --ring: #ff675a;
+  color: #ffc2af;
+}
+:is(dialog, .actions) button:disabled:not(.seatcard) {
+  background: #526978;
+  color: #d3dfe5;
+  box-shadow: none;
+  border-color: #718895;
+  text-shadow: none;
+  filter: none;
+}
+:is(dialog, .actions) button:disabled:after {
+  animation: none;
+  display: none;
+}
+:is(dialog, .actions) button:focus-visible {
+  outline: 0.7cqw solid #fff4ad;
+  outline-offset: 0.45cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog, .actions)
+    button:is(.secondary, .gold, .danger, .confirmExit, .inviteFriends) {
+    transition:
+      transform 155ms cubic-bezier(0.22, 0.9, 0.3, 1.24),
+      filter 155ms ease-out;
+  }
+  :is(dialog, .actions)
+    button:is(
+      .secondary,
+      .gold,
+      .danger,
+      .confirmExit,
+      .inviteFriends
+    ):enabled:active {
+    transform: translateY(0.7cqw) scale(0.96);
+    filter: brightness(1.13);
+    transition-duration: 55ms;
+    box-shadow:
+      inset 0 0.55cqw #0002,
+      0 0.45cqw #00192999;
+  }
+  #screen:has(.hand.ready) .your-seat:not([data-reaction]) div,
+  .active .face:not([data-mood], .chatting, .glance, .startled) {
+    animation-name: turnHalo;
+    animation-duration: 1.25s;
+    animation-iteration-count: 2;
+  }
+  @keyframes turnHalo {
+    0%,
+    100% {
+      outline-color: #ffcf50;
+    }
+    50% {
+      outline-color: #fffbd0;
+      outline-offset: 1cqw;
+    }
+  }
+}
+.netmenu .invitation button:is(.copylink, .sharelink) {
+  background: var(--navy);
+  border-color: #5ea9bf;
+}
+.raise-scene.r12 {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #fff4a1ed,
+    #b260f0db 25%,
+    #54138fee 50%,
+    #1d0839f0 72%
+  );
+  --light: #ffe299;
+  --ink: #8633bf;
+}
+.raise-scene.r3 {
+  --light: #ffbc62;
+  --ink: #ca4605;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .netmenu .readytoggle.secondary:not(:disabled) {
+    animation: readySet 0.36s ease-out;
+  }
+  @keyframes readySet {
+    from {
+      box-shadow: 0 0 2cqw #63ffc2;
+      border-color: #6effad;
+    }
+  }
+}
+dialog > button.dismiss {
+  position:absolute;
+  margin:0;
+  top: 1.6cqw;
+  right: 1.6cqw;
+  width: max(44px, 11cqw);
+  height: max(44px, 11cqw);
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffda79;
+  background: linear-gradient(#155472, #041d34);
+  color: white;
+  box-shadow: inset 0 2px #ffffff33, 0 3px #001728;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+dialog > .dismiss svg {width: 54%; height: 54%}
+dialog:has(> .dismiss) > h2 {
+  font-size: 7cqw;
+  line-height:1.1;
+  overflow-wrap:anywhere;
+  min-height: max(40px, 10cqw);
+  padding-right: max(40px, 10cqw);
+}

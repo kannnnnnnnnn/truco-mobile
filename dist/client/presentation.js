@@ -343,5 +343,5 @@ document.addEventListener("pointerdown", (event) => {
     !button &&
     !event.target.closest(".circle")
   )
-    buzz(7);
+    buzz(event.target.closest(".danger,.confirmExit") ? 15 : event.target.closest(".positive,.startroom") ? 10 : 7);
 });

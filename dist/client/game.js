@@ -60,8 +60,8 @@ function mixerPanel() {
   popup(
     "Audio",
     (sound ? "" : "Master sound is muted") +
-      rows + finishFX.hapticButton()+
-      btn("Back", "pauseGame()", "gold"),
+      rows + finishFX.hapticButton(),
+    "pauseGame()",
   );
 }
 function audition(key) {
@@ -274,6 +274,15 @@ function toggle(b) {
   }
   updateTipButton();
   soundReaction();
+  if (b.closest("header")) {
+    b.setAttribute("aria-pressed", sound);
+    root.querySelector(".audioNote")?.remove();
+    const note = document.createElement("output");
+    note.className = "audioNote";
+    note.textContent = sound ? "Sound on" : "Sound off";
+    b.after(note);
+    setTimeout(() => note.remove(), 1300);
+  }
 }
 const ranks = "4567QJKA23",
   suits = "♦♠♥♣",
@@ -332,13 +341,16 @@ function home() {
         card(14) +
         card(29) +
         card(39) +
-        '</span>PLAY<span class="arrow">›</span>',
+        '</span><span class="startLabel">PLAY<small>' +
+        (localStorage.trucoTutorial === "done"
+          ? "Solo vs bots" : "Guided first hand") +
+        '</small></span><span class="arrow">›</span>',
       "start()",
       "gold play",
     ) +
     btn(
       '<svg viewBox="0 0 32 24"><circle cx="11" cy="7" r="5"/><circle cx="23" cy="8" r="4"/><path d="M1 22Q1 13 11 13T21 22M21 14Q31 13 31 22H23Z"/></svg><span>' +
-        tr("Play with friends", "好友对战", "Jogar com amigos") +
+        "Play with friends" +
         "</span>",
       "online.menu()",
       "friends",
@@ -348,11 +360,16 @@ function home() {
     btn(icon("cup") + " Stats", "historyView()", "") +
     "</footer>";
   finishFX.scenery(root);
+  root.insertAdjacentHTML("afterbegin", '<div class="lagoon" aria-hidden="true"></div>');
+  root.querySelector("header .circle").setAttribute("aria-pressed",sound);
   decorateHome();
   root.insertAdjacentHTML("beforeend", tourDock());
 }
-function popup(t, html) {
-  modal.innerHTML = "<h2>" + t + "</h2>" + html;
+function popup(t, html, dismiss = "") {
+  const closeButton = dismiss
+    ? `<button class="dismiss" aria-label="${dismiss === "closeGuide()" ? "Close guide" : "Close"}" onclick="${dismiss}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>`
+    : "";
+  modal.innerHTML = "<h2>" + t + "</h2>" + closeButton + html;
   const illustration = modal.querySelector(".guide")
     ? "think"
     : modal.querySelector(".tour .award")
@@ -379,10 +396,10 @@ function resume() {
 }
 modal.oncancel = (e) => {
   e.preventDefault();
-  if (modal.querySelector(".guide")) return closeGuide();
+  const closeButton = modal.querySelector(":scope > .dismiss");
+  if (closeButton) return closeButton.click();
   if (modal.querySelector('[onclick="resume()"]')) resume();
 };
-const back = () => btn("Back", "resume()", "gold");
 function historyView() {
   popup(
     "Stats",
@@ -393,8 +410,8 @@ function historyView() {
       "<br>Best win streak &nbsp; " +
       stats[2] +
       "</p>" +
-      btn(medalName(), "tourPanel(1)") +
-      back(),
+      btn(medalName(), "tourPanel(1)"),
+    "resume()",
   );
 }
 function pauseGame() {
@@ -403,19 +420,19 @@ function pauseGame() {
   cardSounds?.stop();
   popup(
     "Pause",
-    btn("Resume", "resume()", "gold") +
-      languagePicker() +
+    languagePicker() +
       btn("Audio settings", "mixerPanel()") +
       btn("How to play", "howToPlay(true)") +
       (teaching
         ? btn("Skip tutorial", "leavePractice()")
         : btn("Leave match", "quit()")),
+    "resume()",
   );
 }
 function quit() {
   popup(
     "Leave the table?",
-    btn("Resume", "resume()", "gold") +
+    btn("Resume", "resume()", "secondary") +
       btn("Forfeit match", "record(false);home()", "danger"),
   );
 }
@@ -551,8 +568,8 @@ function finishDeal() {
         'Bia’s cards<div class="row" style="--w:17cqw;margin:4cqw">' +
           hands[2].map((c) => card(c)).join("") +
           "</div>" +
-          btn("Play for 3", "eleven()", "gold") +
-          btn("Fold · Give up 1", "modal.close();end(1)"),
+          btn("Play for 3", "eleven()", "gold positive") +
+          btn("Fold · Give up 1", "modal.close();end(1)", "danger"),
       );
     if (strength(1) + strength(3) < 7)
       return later(() => end(0, "They folded!"));
@@ -628,7 +645,7 @@ function next() {
   if (!turn) {
     display(
       blind ? "Blind hand · Pick a card" : "Your turn · Tap a card",
-      canRaise(0) ? btn(callName(), "ask(0)", "gold") : "Hand " + handNo,
+      canRaise(0) ? btn(callName(), "ask(0)", "gold wager bet" + raise()) : "Hand " + handNo,
     );
     $(".hand").classList.add("ready");
     wait = true;
@@ -668,9 +685,9 @@ function ask(p) {
     display(
       names[p] + ": " + callName(),
       btn("Fold", "fold()", "danger") +
-        btn("Accept", "accept()", "gold") +
+        btn("Accept", "accept()", "gold positive") +
         (raise() < 12
-          ? btn("Raise " + amounts[amounts.indexOf(stake) + 2], "ask(0)")
+          ? btn("Raise " + amounts[amounts.indexOf(stake) + 2], "ask(0)", "secondary wager bet" + amounts[amounts.indexOf(stake) + 2])
           : ""),
       p,
     );

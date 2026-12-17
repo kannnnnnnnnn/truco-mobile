@@ -67,16 +67,57 @@ const finishFX = (() => {
     "click",
     (e) => {
       const b = e.target.closest("button");
+      if (b && !b.disabled && !b.closest(".swapInvite,.leavePrompt")) {
+        if (b.matches(".positive")) {
+          soundAt("felt", 0.19, 0, 1.18);
+          soundAt("felt", 0.16, 0.075, 1.78);
+          return;
+        }
+        if (b.matches(".danger:not(.exitTable)")) {
+          soundAt("felt", 0.28, 0, 0.72);
+          return;
+        }
+        if (b.matches(".wager")) {
+          soundAt("felt", 0.23, 0, 0.96);
+          return;
+        }
+      }
       if (
         !b ||
         b.closest(".circle,.hand,.swapInvite,.actions,.clubtools .choices") ||
         b.matches(".exitTable,.inviteFriends,.reactbtn")
       )
         return;
+      if (b.matches(".friends, .passport")) {
+        const friends = b.matches(".friends");
+        soundAt("felt", 0.17, 0, friends ? 1.05 : 1.5);
+        soundAt("felt", 0.105, 0.074, friends ? 1.48 : 1.96);
+        return;
+      }
       soundAt("felt", 0.12, 0, b.classList.contains("gold") ? 1.67 : 1.3);
     },
     true,
   );
+  document.addEventListener("pointerdown", (event) => {
+    const button = event.target.closest(
+      ".play,.friends,.passport,footer button",
+    );
+    if (!button || !event.isPrimary || !canMove() || light) return;
+    const bounds = button.getBoundingClientRect();
+    const pulse = document.createElement("i");
+    pulse.className = "menuPulse";
+    pulse.style.background =
+      "radial-gradient(circle at " +
+      (event.clientX - bounds.left) +
+      "px " +
+      (event.clientY - bounds.top) +
+      "px,#fff9,transparent 38%)";
+    button.append(pulse);
+    pulse.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 340,
+      easing: "ease-out",
+    }).onfinish = () => pulse.remove();
+  });
   function hapticButton() {
     if (!navigator.vibrate) return "";
     return btn(
@@ -155,7 +196,7 @@ const finishFX = (() => {
     const table = $(".table");
     table.style.setProperty(
       "--flare",
-      ["#fff1ab", "#ffba51", "#ff7051", "#ec95ff"][tier],
+      ["#ff922d", "#ff572f", "#ff3156", "#bc78ff"][tier],
     );
     const wash = document.createElement("i");
     wash.className = "flare";
@@ -202,7 +243,25 @@ const finishFX = (() => {
       );
   }
   function lobby(prev, s) {
+    const primary =
+      modal.querySelector(".startroom, .readytoggle.positive") ||
+      (!s.ready[s.me] || s.me === s.host
+        ? modal.querySelector(".inviteFriends")
+        : null);
+    primary?.classList.add("priority");
     if (!prev || prev.phase !== "lobby") return;
+    const couldStart = prev.me === prev.host && prev.players.filter(Boolean).length > 1 &&
+      prev.players.every((name,i) => !name || (prev.ready[i] && prev.presence[i] === "online"));
+    if (primary?.matches(".startroom") && !s.swap && canMove() && !couldStart) {
+      primary.animate(
+        [
+          { scale: 0.96 },
+          { scale: 1.025, filter: "brightness(1.25)" },
+          { scale: 1 },
+        ],
+        { duration: 380 },
+      );
+    }
     const shifted =
       prev.me !== s.me ||
       (prev.swap &&

@@ -9,6 +9,11 @@ let lang = Object.hasOwn(languages, localStorage[languageKey])
 const catalog = new Map(
   `Language|语言|Idioma
 PLAY|开始游戏|JOGAR
+Play with friends|好友对战|Jogar com amigos
+Solo vs bots|单人对战电脑|Contra bots
+Guided first hand|新手教学|Primeira mão guiada
+Sound on|声音已开启|Som ligado
+Sound off|声音已关闭|Som desligado
 Basics · # / 3|基础 · # / 3|Noções básicas · # / 3
 You and Bia are partners|你和比娅是一队|Você e Bia são uma dupla
 You + Bia|你 + 比娅|Você + Bia

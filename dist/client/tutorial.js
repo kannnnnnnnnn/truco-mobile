@@ -167,7 +167,7 @@ function teachTurn() {
   ][step - 1];
   display(
     step === 2 ? "Tap Truco to raise" : "Tap the highlighted card",
-    step === 2 ? btn("TRUCO!", "ask(0)", "gold guided-raise") : "",
+    step === 2 ? btn("TRUCO!", "ask(0)", "gold guided-raise wager bet3") : "",
   );
   const coach = $(".coach");
   coach.innerHTML = `<small>Practice hand &nbsp; · &nbsp; ${step} / 3</small><h3>${title}</h3>${why}`;

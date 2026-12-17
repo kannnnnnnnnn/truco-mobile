@@ -196,7 +196,7 @@ function tourDock() {
     level() +
     "</b><span>" +
     cityName() +
-    ' <i><em style="width:' +
+    '<small>' + (profile.xp % 100) + '/100 XP</small><i><em style="width:' +
     (profile.xp % 100) +
     '%"></em></i></span>' +
     icon("cup") +
@@ -363,9 +363,8 @@ function tourPanel(tab = 0) {
       dailyPanel() +
       '<div class="tour-scroll">' +
       body +
-      "</div>" +
-      btn(tr("Done", "完成", "Pronto"), "resume()", "gold") +
-      "</div>",
+      "</div></div>",
+    "resume()",
   );
 }
 function equip(type, index) {
