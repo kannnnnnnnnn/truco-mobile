@@ -218,6 +218,7 @@ function react(p, mood, ms = 1250, label = "") {
   clearTimeout(face.reset);
   face.dataset.mood = mood;
   face.textContent = "";
+  if (mood === "cheer") finishFX.sparkle(face);
   if (label) {
     const tag = document.createElement("b");
     tag.textContent = label;
@@ -909,7 +910,7 @@ function resolveTrick() {
         : undefined,
     );
   if (team !== 2) cue(team === 0 ? "won" : "lost");
-  for (let a of best) $(".c" + a.p).classList.add("win");
+  for (let a of best) finishFX.highlightCard($(".c" + a.p), team !== 2);
   display(["Our trick!", "Their trick", "Tied trick!"][team]);
 
   let w = winner(tricks);

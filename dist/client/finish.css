@@ -1161,3 +1161,27 @@ dialog .teams div:last-child b,
   border:.55cqw solid #fff8ba;
   box-shadow:0 0 1cqw #fff6b3,0 0 4cqw #ffac18,inset 0 0 1cqw #ffcb54;
 }
+
+/* Replace the old looping text glyphs with a single timed burst. */
+.pile .card.win::before, .your-seat[data-reaction="cheer"]::after,
+.face[data-mood="cheer"]::after { content:none; animation:none }
+.pile .card.win {
+  overflow:visible;
+  box-shadow:0 0 0 .85cqw #fff7b6,0 0 1.6cqw .8cqw #ffbd37c9,0 0 5cqw #ffcf358c;
+}
+.winDust, .winDust>em {
+  position:absolute; display:block; pointer-events:none; margin:0; padding:0;
+}
+.winDust { inset:0; z-index:6; overflow:visible }
+.winDust>em { aspect-ratio:1; transform-origin:center }
+.goldStar {
+  background:radial-gradient(closest-side,#fff 0%,#fff4b5 28%,#ffba2d66 52%,transparent);
+  filter:drop-shadow(0 0 .42cqw #ffb31e);
+}
+.goldStar::before {
+  content:"";position:absolute;inset:-10% 0;
+  background:radial-gradient(#fff 20%,#fff6a5 39%,#ffc545 74%);
+  clip-path:polygon(50% 0,55% 28%,62% 40%,75% 46%,100% 50%,75% 54%,62% 60%,55% 72%,50% 100%,45% 72%,38% 60%,25% 54%,0 50%,25% 46%,38% 40%,45% 28%);
+}
+.goldDust {border-radius:50%;background:#fff6bd;box-shadow:0 0 .6cqw .15cqw #ffaf22}
+.lite .goldStar {filter:none}

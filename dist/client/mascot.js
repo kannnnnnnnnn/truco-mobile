@@ -37,6 +37,7 @@ function seatReaction(key, label = "You") {
   if (!seat) return;
   clearTimeout(seat.reset);
   seat.dataset.reaction = key;
+  if (key === "cheer") finishFX.sparkle(seat);
   const badge = seat.querySelector("b");
   badge.textContent = label;
   sequence(seat.querySelector("span"), key);

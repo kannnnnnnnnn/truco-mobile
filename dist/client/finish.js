@@ -229,6 +229,51 @@ const finishFX = (() => {
       { duration: 870 },
     );
   }
+  // Emit from the rim, never the rank corners or the nameplate.
+  function sparkle(host, card = false) {
+    if (!host || !canMove() || (card && host.classList.contains("win"))) return;
+    host.querySelector(":scope > .winDust")?.remove();
+    const layer = document.createElement("em");
+    layer.className = "winDust";
+    layer.setAttribute("aria-hidden", "true");
+    host.append(layer);
+    const anchors = card
+      ? [[95,4, .65,-.8, 5.6,0],[5,91,-.72,.68,3.9,88],
+         [55,0,.1,-1,2.8,150],[101,37,1,-.26,2.5,205],
+         [1,59,-1,.1,2.1,38],[41,100,-.26,1,2,115]]
+      : [[78,9,.6,-.8,4.2,55],[12,19,-.45,-.9,3,142],[98,40,1,-.4,2.2,210]];
+    const end = card ? 650 : 740;
+    for(const [x,y,dx,dy,size,delay] of anchors.slice(0,light ? 2 : anchors.length)){
+      const count = light ? 1 : size >= 3 ? 4 : 2;
+      for(let i=0;i<count;i++){
+        const star = document.createElement("em");
+        const width = i ? .54 + .17*i : size;
+        star.className = i ? "goldDust" : "goldStar";
+        star.style.cssText = "left:"+x+"%;top:"+y+"%;width:"+width+"cqw";
+        layer.append(star);
+        const spread = [0,-.68,.66,.12][i];
+        const reach = i ? 3.3+i*1.05 : 2.35;
+        const tx=(dx-dy*spread)*reach, ty=(dy+dx*spread)*reach;
+        const pose=(d,s,r,opacity)=>({
+          transform:"translate(-50%,-50%) translate("+tx*d+"cqw,"+ty*d+"cqw) rotate("+r+"deg) scale("+s+")",
+          opacity
+        });
+        const lag=delay+i*18;
+        star.animate([
+          pose(0,.08,-27,0),
+          {...pose(.32,1,0,1),offset:.22},
+          {...pose(.69,i?.82:.63,13,.94),offset:.56},
+          pose(1,0,32,0)
+        ],{delay:lag,duration:Math.min(end-lag,i?365:545),fill:"both"});
+      }
+    }
+    setTimeout(()=>layer.remove(),end);
+  }
+  function highlightCard(el, celebrate) {
+    if (!el) return;
+    if (celebrate) sparkle(el,true);
+    el.classList.add("win");
+  }
   function tension() {
     if (!canMove()) return;
     const hero = $(".your-seat");
@@ -462,6 +507,8 @@ const finishFX = (() => {
     audioStart,
     mix,
     flight,
+    sparkle,
+    highlightCard,
     revealBeat(impactMs) {
       soundAt("felt", .35, .34, .66);
       soundAt("felt", .22, .49, .85);

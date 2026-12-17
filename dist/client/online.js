@@ -1364,7 +1364,7 @@ const online = (() => {
           text(" wins the trick|赢得此墩| venceu a rodada");
       let top = Math.max(...played.map((x) => power(x.c)));
       for (let x of played)
-        if (power(x.c) === top) $(".c" + x.p)?.classList.add("win");
+        if (power(x.c) === top) finishFX.highlightCard($(".c" + x.p), team !== 2);
       if (team !== 2) {
         cue(team ? "lost" : "won");
         seatReaction(team ? "miss" : "cheer");
