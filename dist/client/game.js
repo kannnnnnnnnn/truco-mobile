@@ -91,6 +91,7 @@ function warmVoices() {
   }
   if (teaching) prepareTips();
   prepareShow();
+  loadTake("2-0");
   for (const p of [0, 1, 3]) shoutTakes(p).forEach(loadTake);
   for (const tier of [1, 2, 3])
     for (const p of [0, 1, 3]) loadTake(shoutTakes(p, tier)[0]);
@@ -108,6 +109,8 @@ function warmVoices() {
 const loadingTakes = new Map();
 const voiceDecoder = new OfflineAudioContext(1, 1, 24000);
 function takeKey(id) {
+  // The opening call is always Brazilian Portuguese, including seat two.
+  if (id === "2-0" || String(id).startsWith("shout-")) return "pt/" + id;
   return lang === "en" ? id : lang + "/" + id;
 }
 function loadTake(id) {
@@ -137,7 +140,7 @@ const previous = new Map(),
 function voice(i, p = 0, story) {
   if (!sound || !ctx || !volumes.voices) return;
   const calls = i <= 3 && p !== 2 ? shoutTakes(p, i) : [];
-  const ids = calls.some((k) => clips[takeKey(k)])
+  const ids = i === 0 ? (p === 2 ? ["2-0"] : calls) : calls.some((k) => clips[takeKey(k)])
     ? calls
     : story !== undefined && clips[takeKey(storyId(story))]
       ? [storyId(story)]
@@ -166,7 +169,7 @@ function voice(i, p = 0, story) {
   previous.set(key, k);
   const speech = playSpeech(
     clips[k],
-    lang === "zh" ? 1 : [1, 0.94, 1, 1.02][p],
+    i === 0 || lang === "zh" ? 1 : [1, 0.94, 1, 1.02][p],
     [0.095, 0.115, 0.14, 0.17][i] ?? 0,
   );
   markSpeaker(p, speech.playing);
