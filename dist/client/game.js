@@ -166,7 +166,7 @@ function voice(i, p = 0, story) {
   previous.set(key, k);
   const speech = playSpeech(
     clips[k],
-    [1, 0.94, 1, 1.02][p],
+    lang === "zh" ? 1 : [1, 0.94, 1, 1.02][p],
     [0.095, 0.115, 0.14, 0.17][i] ?? 0,
   );
   markSpeaker(p, speech.playing);

@@ -13,6 +13,6 @@ Rezonasaur voice (audio/rezo-*.mp3)
 Original English lines synthesized using Microsoft en-US-AnaNeural via edge-tts.
 See rezo_voice.py for scripts and FFmpeg processing. Verify provider redistribution terms before commercial publication.
 
-Mandarin and Brazilian Portuguese speech synthesized through edge-tts. The cast and original scripts are in locale_voices.py. Confirm distribution rights with the speech provider before commercial release.
+Mandarin speech synthesized through edge-tts. See mandarin.py for the updated Mandarin lines, cast and mixing. Rezonasaur uses Yunxia, Caio uses Yunxi, Bia uses Xiaoxiao and Lia uses Xiaoyi. Brazilian Portuguese and previous Mandarin scripts are in locale_voices.py. Confirm distribution rights with the speech provider before commercial release.
 
 Brazil tour music arrangements are original procedural compositions. The contextual voices use Microsoft neural synthesis through edge-tts. See journey_audio.py and locale_voices.py for cast and script details.
