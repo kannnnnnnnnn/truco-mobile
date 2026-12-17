@@ -33,19 +33,25 @@ const { chromium } = require("playwright"),
       await p.screenshot({ path: "shout-" + lang + ".png" });
       const k = await p.evaluate((p) => previous.get(p + ":0"), id);
       assert(k.startsWith("pt/shout-" + id));
-      const keys = await p.evaluate(async () => {
-        await loadTake("2-0");
-        return [0,1,2,3].map(seat=>{
-          voice(0,seat);
-          return [previous.get(seat+":0"),source.playbackRate.value,takeKey(shoutTakes(seat,1)[0])];
-        });
-      });
-      for(const [seat,[key,speed,next]] of keys.entries()){
-        assert(seat===2?key==="pt/2-0":key.startsWith("pt/shout-"+seat+"-"));
-        assert.equal(speed,1);
-        assert.equal(next,(lang==="en"?"":lang+"/")+"raise6-"+seat+"-0");
+      for (let tier = 0; tier <= 3; tier++) {
+        const keys = await p.evaluate(async tier => {
+          const seats = [0,1,2,3];
+          await Promise.all(seats.flatMap(seat => seat === 2 ? ["2-"+tier] : shoutTakes(seat,tier)).map(loadTake));
+          return seats.map(seat => {
+            voice(tier,seat);
+            const key = previous.get(seat+":"+tier);
+            return [key,source.playbackRate.value,source.buffer === clips[key]];
+          });
+        }, tier);
+        for (const [seat,[key,speed,played]] of keys.entries()) {
+          const prefix = tier ? "raise"+(tier+1)*3 : "shout";
+          assert(seat===2 ? key==="pt/2-"+tier : key.startsWith("pt/"+prefix+"-"+seat+"-"));
+          assert.equal(speed,1);
+          assert(played);
+        }
       }
-      console.log(k);
+      assert.equal(await p.evaluate(()=>takeKey("bia-1")), (lang==="en"?"":lang+"/")+"bia-1");
+      console.log(lang,"all 16 stake calls passed");
       if (id) await p.locator(".actions .gold").tap();
       await p.evaluate(() => {
         clearTimeout(timer);
