@@ -1,4 +1,4 @@
-const version = "truco-brasil-v58-dismiss";
+const version = "truco-brasil-v61-centered";
 const files = [
   "./",
   "index.html",

@@ -20,7 +20,7 @@ const assert = require("node:assert/strict");
       await p.emulateMedia({
         reducedMotion: lang === "zh" ? "reduce" : "no-preference",
       });
-      await p.locator("header select").selectOption(lang);
+      await p.locator(".settingsBtn").tap(); await p.locator("dialog select").selectOption(lang); if(await p.locator("dialog[open] .mixrow").count()) await p.locator(".dismiss").tap();
       await p.locator(".play").tap();
       await p.waitForFunction(() => wait);
       await p.evaluate(() => {

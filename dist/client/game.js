@@ -58,10 +58,11 @@ function mixerPanel() {
     )
     .join("");
   popup(
-    "Audio",
-    (sound ? "" : "Master sound is muted") +
+    "Settings",
+    languagePicker() +
+      (sound ? "" : "Master sound is muted") +
       rows + finishFX.hapticButton(),
-    "pauseGame()",
+    scene === "menu" ? "modal.close()" : "pauseGame()",
   );
 }
 function audition(key) {
@@ -333,7 +334,7 @@ function home() {
   modal.close();
   root.innerHTML =
     "<header>" +
-    languagePicker() +
+    btn('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>', "mixerPanel()", "circle settingsBtn", "Settings") +
     mute() +
     '</header><span class="spark" style="left:10%;top:31%">✦</span><span class="spark" style="right:12%;top:38%">✦</span><span class="spark" style="right:26%;top:13%">✦</span>' +
     btn(
@@ -361,7 +362,7 @@ function home() {
     "</footer>";
   finishFX.scenery(root);
   root.insertAdjacentHTML("afterbegin", '<div class="lagoon" aria-hidden="true"></div>');
-  root.querySelector("header .circle").setAttribute("aria-pressed",sound);
+  root.querySelector("header .circle:not(.settingsBtn)").setAttribute("aria-pressed",sound);
   decorateHome();
   root.insertAdjacentHTML("beforeend", tourDock());
 }
@@ -420,13 +421,12 @@ function pauseGame() {
   cardSounds?.stop();
   popup(
     "Pause",
-    languagePicker() +
-      btn("Audio settings", "mixerPanel()") +
+    btn("Resume", "resume()", "gold resumeGame") +
+      btn("Settings", "mixerPanel()") +
       btn("How to play", "howToPlay(true)") +
       (teaching
         ? btn("Skip tutorial", "leavePractice()")
-        : btn("Leave match", "quit()")),
-    "resume()",
+        : btn("Leave match", "quit()", "danger")),
   );
 }
 function quit() {

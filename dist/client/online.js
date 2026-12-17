@@ -981,7 +981,7 @@ const online = (() => {
   }
   function options() {
     popup(
-      text("Online table|在线牌桌|Mesa online"),
+      text("Settings|设置|Configurações"),
       '<div class="netmenu"><strong class="roomcode">' +
         code +
         (state.ffa
@@ -999,6 +999,7 @@ const online = (() => {
           "The game continues while this menu is open.|打开菜单时游戏继续。|O jogo continua com o menu aberto.",
         ) +
         "</p>" +
+        languagePicker() +
         btn(
           muted
             ? text("Enable reactions|开启表情|Ativar reações")

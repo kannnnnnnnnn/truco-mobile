@@ -554,12 +554,14 @@ footer .icon {
     0 0.55cqw #006565;
 }
 .netmenu button.exitTable:not(.confirmExit) {
-  background: #06253a;
-  color: #ffb4af;
-  border-color: #e88182;
-  box-shadow: 0 0.7cqw #001c2e;
+  background: linear-gradient(#ce3749, #a11c36);
+  color: white;
+  border-color: #ff9a9a;
+  box-shadow:
+    inset 0 2px #fff3,
+    0 0.7cqw #650e25;
   font-size: 4.35cqw;
-  text-shadow: none;
+  text-shadow: 0 1px #660e21;
 }
 .netmenu button.inviteFriends {
   background: var(--aqua);
@@ -766,8 +768,8 @@ button.bet12 {
   }
 }
 dialog > button.dismiss {
-  position:absolute;
-  margin:0;
+  position: absolute;
+  margin: 0;
   top: 1.6cqw;
   right: 1.6cqw;
   width: max(44px, 11cqw);
@@ -775,18 +777,80 @@ dialog > button.dismiss {
   padding: 0;
   border-radius: 50%;
   border: 2px solid #ffda79;
-  background: linear-gradient(#155472, #041d34);
+  background: linear-gradient(#ed4854, #b51d38 60%, #94112b);
   color: white;
-  box-shadow: inset 0 2px #ffffff33, 0 3px #001728;
+  box-shadow:
+    inset 0 2px #ffffff33,
+    0 3px #600e22;
   display: grid;
   place-items: center;
   z-index: 2;
 }
-dialog > .dismiss svg {width: 54%; height: 54%}
+dialog > .dismiss svg {
+  width: 54%;
+  height: 54%;
+}
+/* Reserve matching gutters so title text stays on the dialog centerline. */
+dialog > h2 {
+  text-align: center;
+  text-wrap: balance;
+  margin-inline: auto;
+}
+dialog:has(> .dismiss) {
+  padding-top: 1.6cqw;
+}
 dialog:has(> .dismiss) > h2 {
   font-size: 7cqw;
-  line-height:1.1;
-  overflow-wrap:anywhere;
-  min-height: max(40px, 10cqw);
-  padding-right: max(40px, 10cqw);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  min-height: max(44px, 11cqw);
+  padding-inline: max(44px, 11cqw);
+  margin-block: 0 2cqw;
+  display: grid;
+  place-items: center;
+}
+dialog:has(> .dismiss):lang(pt) > h2 {
+  font-size: 6.3cqw;
+}
+dialog > h2 > .title-pose {
+  position: absolute;
+  left: 1.6cqw;
+  top: 1.6cqw;
+  width: max(44px, 11cqw);
+  height: max(44px, 11cqw);
+  margin: 0;
+  pointer-events: none;
+}
+dialog:has(> .resumeGame) > h2 {
+  margin-bottom: 2cqw;
+}
+dialog > .resumeGame {
+  min-height: 44px;
+  background: linear-gradient(#fff4a8, #ffda49 48%, #ffc52e 52%, #ffad18);
+  color: #562407;
+  border: 0.55cqw solid #fff6ba;
+  margin-bottom: 3.5cqw;
+}
+
+header .settingsBtn svg {
+  width: 66%;
+  height: 66%;
+  display: block;
+  margin: auto;
+}
+dialog .language.badge {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+dialog .language.badge span {
+  white-space: nowrap;
+}
+dialog .netmenu .language.badge {
+  margin: 0 auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog button.gold::after,
+  .play::after {
+    display: none;
+  }
 }

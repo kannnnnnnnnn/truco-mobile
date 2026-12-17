@@ -14,7 +14,7 @@ const { chromium } = require("playwright"),
     await p.addInitScript(() => (localStorage.trucoTutorial = "done"));
     await p.goto(process.env.TRUCO_URL || "http://127.0.0.1:5173/");
     for (const lang of ["pt", "en", "zh"]) {
-      await p.locator("header select").selectOption(lang);
+      await p.locator(".settingsBtn").tap(); await p.locator("dialog select").selectOption(lang); if(await p.locator("dialog[open] .mixrow").count()) await p.locator(".dismiss").tap();
       await p.locator(".play").tap();
       await p.waitForFunction(() => wait);
       await p.screenshot({ path: "priority-turn-" + lang + ".png" });

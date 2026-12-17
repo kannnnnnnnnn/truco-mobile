@@ -18,7 +18,7 @@ const { chromium } = require("playwright"),
       ["pt", 1],
       ["zh", 3],
     ]) {
-      await p.locator("header select").selectOption(lang);
+      await p.locator(".settingsBtn").tap(); await p.locator("dialog select").selectOption(lang); if(await p.locator("dialog[open] .mixrow").count()) await p.locator(".dismiss").tap();
       await p.locator(".play").tap();
       await p.waitForFunction(
         () =>

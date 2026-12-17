@@ -36,6 +36,7 @@ Best win streak #|最高连胜 #|Melhor sequência #
 Back|返回|Voltar
 Pause|暂停|Pausa
 Resume|继续游戏|Continuar
+Settings|设置|Configurações
 Audio settings|音频设置|Ajustes de som
 Skip tutorial|跳过教学|Pular tutorial
 Leave match|退出比赛|Sair da partida
@@ -329,7 +330,7 @@ function applyLanguage(mascot = null) {
 }
 function languagePicker() {
   return (
-    '<label class="language badge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select aria-label="Language" onchange="chooseLanguage(this.value)">' +
+    '<label class="language badge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select aria-label="Language" onchange="changeSettingsLanguage(this.value)">' +
     Object.entries(languages)
       .map(
         ([id, name]) =>
@@ -344,6 +345,15 @@ function languagePicker() {
       .join("") +
     '</select><span aria-hidden="true"></span></label>'
   );
+}
+function changeSettingsLanguage(id) {
+  const onHome = scene === "menu" && !online.state;
+  if (onHome) modal.close();
+  chooseLanguage(id);
+  if (!onHome) {
+    if (online.state) online.options();
+    else mixerPanel();
+  }
 }
 function chooseLanguage(id) {
   if (lang === id || !Object.hasOwn(languages, id)) return;
