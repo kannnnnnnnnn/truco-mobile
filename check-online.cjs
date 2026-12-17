@@ -119,6 +119,11 @@ const { chromium } = require("playwright"),
       await q.locator(".hand button").first().tap();
     }
     await p.waitForFunction(() => online.state.tricks.length === 1);
+    const lastSeat = pages[3];
+    await lastSeat.waitForSelector(".pile .revealing .reverse", {timeout:1800});
+    assert.equal(await lastSeat.locator(".pile .win").count(),0);
+    await lastSeat.waitForSelector(".pile .revealing",{state:"detached",timeout:1800});
+    await lastSeat.waitForSelector(".pile .win",{timeout:1000});
     console.log("Table, raise, reconnect and trick OK", pages.length);
     for (const q of pages) {
       await q.evaluate(() => online.send("leave"));

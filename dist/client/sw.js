@@ -1,4 +1,4 @@
-const version = "truco-brasil-v71-smooth";
+const version = "truco-brasil-v74-finale";
 const files = [
   "./",
   "index.html",

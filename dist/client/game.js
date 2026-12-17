@@ -870,14 +870,17 @@ function play(i) {
   cue("play", quietMotion.matches ? 0 : 55);
   $(".pile").insertAdjacentHTML("beforeend", card(c, "c" + p));
   let el = $(".c" + p);
-  fly(el, origin, p !== 0 || blind, 0, 420);
+  const reveal = played.length === 4 && !quietMotion.matches;
+  const revealMs = revealTime(tricks.length);
+  if (reveal) revealLastCard(el, origin, revealMs);
+  else fly(el, origin, p !== 0 || blind, 0, 420);
   if(played.length===3 && (tricks.length||stake>=3)){music?.hush();finishFX.tension()}
   if (played.length < 4) {
     turn = (turn + 1) % 4;
     next();
   } else {
     display("");
-    later(resolveTrick, 450);
+    later(resolveTrick, reveal ? revealMs : 450);
   }
 }
 function winner(t) {
@@ -1039,6 +1042,67 @@ function distance(el, from) {
     from.x + from.width / 2 - to.x - to.width / 2,
     from.y + from.height / 2 - to.y - to.height / 2,
   ];
+}
+// The card touches down covered. Swap sides only while the edge faces the camera.
+// Use only public stakes and completed tricks, never the hidden outcome.
+function revealTime(completed) {
+  const point = score.some(n => n + stake >= 12);
+  if (stake === 12 || (point && completed >= 1)) return 1300;
+  return completed >= 2 ? 1160 : 960;
+}
+function revealLastCard(el, origin, revealDuration) {
+  const back = document.createElement("span");
+  back.className = "reverse";
+  back.style.zIndex = 20;
+  el.append(back);
+  el.classList.add("revealing");
+  el.setAttribute("aria-hidden", "true");
+  fly(el, origin, false, 0, 350);
+  const finale = revealDuration > 960;
+  const delay = finale ? Math.round(revealDuration * .56) : 510;
+  const duration = revealDuration - delay;
+  const zoom = finale ? (revealDuration >= 1250 ? 1.38 : 1.27) : 1.15;
+  if (finale) {
+    music?.hush();
+    finishFX.revealBeat(delay + duration * .64);
+    for (const sibling of el.parentElement.children) {
+      if (sibling === el) continue;
+      sibling.animate([{opacity:1},{opacity:.48,offset:.34},
+        {opacity:.48,offset:.78},{opacity:1}], {duration:revealDuration});
+    }
+    if (!finishFX.light) {
+      const halo = document.createElement("span");
+      halo.className = "revealHalo";
+      el.append(halo);
+      halo.animate([{opacity:0,scale:.84},{opacity:1,scale:1.01,offset:.28},
+        {opacity:0,scale:1.33}],{delay:delay+duration*.43,duration:duration*.57,
+        fill:"both",easing:"ease-out"}).onfinish = () => halo.remove();
+    }
+  }
+  const pose = (angle, lift, zoom) =>
+    "perspective(560px) translateY(" + lift + "%) rotateY(" + angle + "deg) scale(" + zoom + ")";
+  const flip = el.animate([
+    { transform: pose(0, 0, 1), easing:"ease-in" },
+    { transform: pose(-90, -11, zoom), offset:.42 },
+    { transform: pose(90, -11, zoom), offset:.42, easing:"ease-out" },
+    { transform: pose(-4, -4, finale ? 1.2 : 1.09), offset:.76 },
+    { transform: pose(0, 0, 1) }
+  ], {delay, duration, composite:"add"});
+  back.animate([{opacity:1},{opacity:0}], {duration:1, delay:delay+duration*.42, fill:"both"});
+  el.animate([
+    {boxShadow:"0 1px 5px #001a26aa"},
+    {boxShadow:"0 0 3cqw #ffd05bbb",offset:.41},
+    {boxShadow:"0 0 6cqw #fff1a8",offset:.75},
+    {boxShadow:"0 1px 5px #001a26aa"}
+  ],{duration:revealDuration});
+  setTimeout(() => {
+    if (back.isConnected && !document.hidden) cue("flip");
+  }, delay + 55);
+  flip.onfinish = flip.oncancel = () => {
+    back.remove();
+    el.removeAttribute("aria-hidden");
+    el.classList.remove("revealing");
+  };
 }
 function fly(el, origin, flip, delay, duration) {
   if(quietMotion.matches && el.closest(".pile"))finishFX.flight(el,0,0,0,0);

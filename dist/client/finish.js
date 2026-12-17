@@ -462,6 +462,11 @@ const finishFX = (() => {
     audioStart,
     mix,
     flight,
+    revealBeat(impactMs) {
+      soundAt("felt", .35, .34, .66);
+      soundAt("felt", .22, .49, .85);
+      soundAt("stands", .12, impactMs / 1000, 1.12);
+    },
     scenery,
     showdown,
     tension,

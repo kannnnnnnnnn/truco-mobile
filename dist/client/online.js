@@ -1080,9 +1080,13 @@ const online = (() => {
     box.showModal();
     cue("flip");
   }
+  let coveredCard;
   function draw(prev) {
     const s = state,
       phase = s.phase;
+    if (coveredCard && phase === "trick" && coveredCard.isConnected &&
+        prev?.number === s.number && prev.tricks.length === s.tricks.length) return;
+    coveredCard = null;
     if (phase === "lobby") return lobby(prev);
     if(!prev||prev.phase==="lobby"||prev.phase==="done"&&phase!=="done")finishFX.reset()
     if(prev?.number!==s.number)finishFX.newHand()
@@ -1255,7 +1259,25 @@ const online = (() => {
       if (from) {
         let last = played.at(-1);
         cue("play");
-        fly($(".c" + last.p), from, !!last.p, 0, 380);
+        const el = $(".c" + last.p);
+        // Preserve the server deadline. Skip the hold on late snapshots.
+        const revealDuration = Math.min(revealTime(s.tricks.length - 1), s.ms - 260);
+        if (phase === "trick" && revealDuration >= 960 && !quietMotion.matches) {
+          coveredCard = el;
+          revealLastCard(el, from, revealDuration);
+          tricks.pop();
+          display("");
+          if (s.ffa) soloBoard({...s, tricks:s.tricks.slice(0,-1)});
+          for (const b of $(".hand").children) b.disabled = true;
+          followCard(last.p);
+          setTimeout(() => {
+            if (coveredCard !== el || !el.isConnected || state?.phase !== "trick") return;
+            coveredCard = null;
+            draw(state);
+          }, revealDuration);
+          return;
+        }
+        fly(el, from, !!last.p, 0, 380);
         followCard(last.p);
       }
     }

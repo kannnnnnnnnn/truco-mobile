@@ -1152,3 +1152,12 @@ dialog .teams div:last-child b,
  .decisionTimer.urgent,.seatClock.urgent{animation:timerAlert 1s ease-out infinite}
  @keyframes timerAlert{0%{box-shadow:0 0 0 .65cqw #ff765fbb}80%,100%{box-shadow:0 0 0 1.6cqw transparent}}
 }
+
+.pile .card.revealing { z-index: 6; pointer-events: none; }
+
+.pile .card.revealing { overflow:visible; }
+.revealHalo {
+  position:absolute; inset:-3%; border-radius:inherit; pointer-events:none;
+  border:.55cqw solid #fff8ba;
+  box-shadow:0 0 1cqw #fff6b3,0 0 4cqw #ffac18,inset 0 0 1cqw #ffcb54;
+}
