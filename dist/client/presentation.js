@@ -64,6 +64,7 @@ function setMood(level) {
   const table = $(".table");
   if (!table) return;
   table.dataset.level = level;
+  table.classList.toggle("matchPoint", score.some(points => points < 12 && points + level >= 12));
   table.classList.toggle("critical", locked);
   music?.intensity(level, locked);
 }

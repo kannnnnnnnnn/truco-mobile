@@ -193,7 +193,7 @@ function practiceWon() {
     btn(
       restoreMatch ? "Resume match" : "Start match",
       "leavePractice()",
-      "gold",
+      restoreMatch ? "gold resumeGame" : "gold",
     ),
   );
   const coach = $(".coach");

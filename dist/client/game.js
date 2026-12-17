@@ -322,7 +322,97 @@ function later(fn, ms = 850) {
     else fn();
   }, ms);
 }
+// A paused table carries its remaining time through settings and practice.
+let decisionInterval;
+function clearDecision() {
+  clearInterval(decisionInterval);
+  document.querySelector(".decisionTimer")?.remove();
+}
+function pauseDecision() {
+  const el = $(".decisionTimer");
+  if (!el || el.pausedMs != null) return;
+  el.pausedMs = Math.max(0, el.deadline - Date.now());
+  clearInterval(decisionInterval);
+}
+function paintDecisionRing(el, deadline) {
+  const tag = el.parentElement.matches(".your-seat") && el.parentElement.querySelector("b");
+  let gap = 0;
+  if (tag) {
+    // Intersect the ring centerline with the localized nameplate.
+    const ring = el.getBoundingClientRect(), label = tag.getBoundingClientRect();
+    const radius = ring.width * 0.47;
+    if (radius) gap = Math.min(
+      Math.asin(Math.min(1, label.width / (2 * radius))),
+      Math.acos(Math.max(0, Math.min(1, (label.top - ring.top - ring.height / 2) / radius)))
+    ) * 180 / Math.PI;
+  }
+  el.style.setProperty("--start", (tag ? 180 + gap : 0) + "deg");
+  // Measure the nameplate only on clock updates, never in the frame loop.
+  el.arc = 360 - gap * 2;
+  el.ringDeadline = deadline;
+  if (el.ringFrame) return;
+  const draw = () => {
+    el.ringFrame = 0;
+    if (!el.isConnected || el.pausedMs != null) return;
+    const ms = Math.max(0, el.ringDeadline - Date.now());
+    el.style.setProperty("--time", el.arc * Math.min(1, ms / 45000) + "deg");
+    if (ms) el.ringFrame = requestAnimationFrame(draw);
+  };
+  draw();
+}
+function runDecision(el) {
+  clearInterval(decisionInterval);
+  el.deadline = Date.now() + (el.pausedMs ?? 45000);
+  el.pausedMs = null;
+  const tick = () => {
+    if (!el.isConnected) return clearInterval(decisionInterval);
+    const seconds = Math.max(0, Math.ceil((el.deadline - Date.now()) / 1000));
+    if (!seconds) {
+      clearDecision();
+      if (wait && !el.inPrompt) {
+        const best = blind ? 0 : hands[0].reduce((i, c, j) =>
+          power(c) > power(hands[0][i]) ? j : i, 0);
+        return play(best);
+      }
+      if (el.inPrompt) modal.close();
+      end(1, tr("Time up · You folded", "超时自动弃牌", "Tempo esgotado · Você fugiu"));
+      return;
+    }
+    const label = seconds + tr("s","秒","s");
+    if (el.textContent === label && el.ringDeadline === el.deadline) return;
+    el.textContent = label;
+    paintDecisionRing(el, el.deadline);
+    el.classList.toggle("urgent", seconds <= 10);
+  };
+  el.updateClock = tick;
+  decisionInterval = setInterval(tick, 200);
+  tick();
+}
+// Check absolute time on release too, including after a throttled background tab.
+document.addEventListener("click", event => {
+  const el = $(".decisionTimer");
+  if (!el || el.pausedMs != null || Date.now() < el.deadline) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  el.updateClock();
+}, true);
+function startDecision(inPrompt = false) {
+  if (teaching) return;
+  clearDecision();
+  const el = document.createElement("em");
+  el.className = "decisionTimer";
+  el.setAttribute("role","timer");
+  el.inPrompt = inPrompt;
+  if (inPrompt) {
+    const portrait = document.createElement("figure");
+    portrait.className = "clockPortrait";
+    modal.querySelector("h2").after(portrait);
+    portrait.append(el);
+  } else $(".your-seat").append(el);
+  runDecision(el);
+}
 function home() {
+  clearDecision();
   teaching = false;
   scene = "menu";
   syncMusic();
@@ -389,6 +479,8 @@ function popup(t, html, dismiss = "") {
 }
 function resume() {
   modal.close();
+  const clock = $(".decisionTimer");
+  if (clock?.pausedMs != null) runDecision(clock);
   if (teaching) speakTip();
   if (pending) {
     later(pending, 300);
@@ -415,13 +507,15 @@ function historyView() {
     "resume()",
   );
 }
+const resumeButton = () => btn("Resume", "resume()", "gold resumeGame");
 function pauseGame() {
+  pauseDecision();
   stopTip();
   source?.stop();
   cardSounds?.stop();
   popup(
     "Pause",
-    btn("Resume", "resume()", "gold resumeGame") +
+    resumeButton() +
       btn("Settings", "mixerPanel()") +
       btn("How to play", "howToPlay(true)") +
       (teaching
@@ -432,7 +526,7 @@ function pauseGame() {
 function quit() {
   popup(
     "Leave the table?",
-    btn("Resume", "resume()", "secondary") +
+    resumeButton() +
       btn("Forfeit match", "record(false);home()", "danger"),
   );
 }
@@ -484,6 +578,7 @@ function strength(p) {
   return hands[p].reduce((v, c) => v + Math.max(0, power(c) - 5), 0);
 }
 function deal() {
+  clearDecision();
   finishFX.newHand();
   handNo++;
   let d = Array.from({ length: 40 }, (_, i) => i);
@@ -562,8 +657,8 @@ function finishDeal() {
   $(".pot").style.visibility = "";
   $(".vira").style.color = "";
   if (locked && !blind) {
-    if (score[0] === 11)
-      return popup(
+    if (score[0] === 11) {
+      popup(
         "11-point hand",
         'Bia’s cards<div class="row" style="--w:17cqw;margin:4cqw">' +
           hands[2].map((c) => card(c)).join("") +
@@ -571,6 +666,8 @@ function finishDeal() {
           btn("Play for 3", "eleven()", "gold positive") +
           btn("Fold · Give up 1", "modal.close();end(1)", "danger"),
       );
+      return startDecision(true);
+    }
     if (strength(1) + strength(3) < 7)
       return later(() => end(0, "They folded!"));
     stake = 3;
@@ -578,6 +675,7 @@ function finishDeal() {
   next();
 }
 function eleven() {
+  clearDecision();
   modal.close();
   stake = 3;
   next();
@@ -597,6 +695,7 @@ function renderHand() {
     .join("");
 }
 function display(msg, actions = "", active = -1) {
+  clearDecision();
   wait = false;
   $(".hand").classList.remove("ready");
   $(".status").textContent = msg;
@@ -620,11 +719,11 @@ function display(msg, actions = "", active = -1) {
     Array.from(
       { length: 3 },
       (_, i) =>
-        '<i class="trick-dot" aria-label="' +
+        '<i class="trick-dot" role="img" aria-label="' +
         (["Our trick", "Their trick", "Tie"][tricks[i]] || "Unplayed") +
         '" data-owner="' +
         (tricks[i] ?? "empty") +
-        '"></i>',
+        '">' + (["✓","×","="][tricks[i]] || "") + "</i>",
     ).join(" ");
   for (let p = 1; p < 4; p++) {
     let el = $(".p" + p);
@@ -649,6 +748,7 @@ function next() {
     );
     $(".hand").classList.add("ready");
     wait = true;
+    startDecision();
     return;
   }
   display(names[turn] + " is thinking…", "", turn);
@@ -691,6 +791,7 @@ function ask(p) {
           : ""),
       p,
     );
+    startDecision();
   } else {
     display("You raised to " + raise() + "!");
     $(".your-seat").classList.add("thinking");
@@ -720,6 +821,8 @@ function accept() {
   later(next, 1100);
 }
 function human(i) {
+  const clock = $(".decisionTimer");
+  if (clock && Date.now() >= clock.deadline) return clock.updateClock();
   if (teaching && hands[0][i] !== tutorialCard()) return;
   if (wait) {
     play(i);

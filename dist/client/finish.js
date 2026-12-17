@@ -431,6 +431,7 @@ const finishFX = (() => {
   }
   function victory() {
     soundAt("stands", 0.15, 0.1);
+    modal.querySelector("h2")?.classList.add("winnerTitle");
     if (!canMove()) return;
     const node = modal.querySelector(".spotlight");
     if (!node) return;

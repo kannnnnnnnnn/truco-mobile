@@ -81,6 +81,13 @@ const { chromium } = require("playwright"),
         { en: "Resume", zh: "继续游戏", pt: "Continuar" }[lang],
       );
       await p.screenshot({ path: "pause-" + lang + ".png" });
+      const fill = () => p.locator(".resumeGame").evaluate(el => getComputedStyle(el).backgroundImage);
+      const gold = await fill();
+      assert(gold.includes("255, 197, 46"));
+      await p.locator("dialog button[onclick='quit()']").tap();
+      await centered();
+      assert.equal(await fill(), gold);
+      await p.screenshot({path: "forfeit-" + lang + ".png"});
       await p.locator(".resumeGame").tap();
       assert(await p.evaluate(() => !modal.open && wait));
       console.log(lang, "dismissals passed");

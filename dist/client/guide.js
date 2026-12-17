@@ -75,7 +75,7 @@ function showLesson(step) {
  <div class="progress" aria-label="Step ${step + 1} of ${lessons.length}">${lessons.map((_, i) => `<i class="${i <= step ? "lit" : ""}"></i>`).join("")}</div>
  <article aria-live="polite"><h3>${title}</h3><div>${body}</div><div class="lesson-art">${art}</div><div class="hint">${tip}</div></article>
  <button class="replay-tutorial" onclick="replayTutorial()"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Replay tutorial</button>
- <div class="lesson-buttons">${step ? btn("Back", "showLesson(" + (step - 1) + ")") : ""}${btn(last ? (guideFromPause ? "Resume" : "Play now") : "Next  ›", last ? (guideFromPause ? "resume()" : "start()") : "showLesson(" + (step + 1) + ")", "gold")}</div></div>`,
+ <div class="lesson-buttons">${step ? btn("Back", "showLesson(" + (step - 1) + ")") : ""}${btn(last ? (guideFromPause ? "Resume" : "Play now") : "Next  ›", last ? (guideFromPause ? "resume()" : "start()") : "showLesson(" + (step + 1) + ")", last && guideFromPause ? "gold resumeGame" : "gold")}</div></div>`,
     "closeGuide()",
   );
   modal.scrollTop = 0;

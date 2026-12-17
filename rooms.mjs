@@ -49,6 +49,7 @@ function deal(s) {
   s.right = -1;
   s.offer = null;
   s.last = null;
+  s.timedOut = [];
   s.blind = s.score.every((x) => x == 11);
   s.eleven = s.score.indexOf(11);
   if (s.ffa) {
@@ -240,6 +241,17 @@ function act(s, p, op, i) {
   } else award(s, 1 - (p % 2), "fold");
   return true;
 }
+// Only occupied seats have a human deadline. Bot pacing still uses the AI.
+function expireDecision(s, p) {
+  if (s.phase === "turn") {
+    const hand = s.hands[p];
+    const best = s.blind ? 0 : hand.reduce((i, c, j) =>
+      power(s, c) > power(s, hand[i]) ? j : i, 0);
+    return act(s, p, "card", best);
+  }
+  (s.timedOut ??= []).push(p);
+  return act(s, p, "fold");
+}
 function tick(s) {
   if (!s.until || Date.now() < s.until) return false;
   switch (s.phase) {
@@ -269,6 +281,7 @@ function tick(s) {
       deal(s);
       break;
     default: {
+      if (s.players[actor(s)]) return expireDecision(s, actor(s));
       let p = actor(s),
         h = s.hands[p],
         strength = (i) =>
@@ -474,6 +487,8 @@ export function view(s, key) {
   } = s;
   const result = {
     ffa: !!s.ffa,
+    timedOut: s.timedOut || [],
+    timed: ["turn", "offer", "eleven"].includes(phase) && !!s.players[actor(s)],
     folded: s.folded || [],
     responder: s.ffa && phase === "offer" ? actor(s) : null,
     phase,

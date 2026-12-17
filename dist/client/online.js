@@ -293,16 +293,29 @@ const online = (() => {
       state?.ms > 0 &&
       ["turn", "offer", "eleven"].includes(state.phase) &&
       state.players.some(Boolean);
-    const timed =
-      active &&
-      (state.ms > 5000 ||
-        state.legal.length > 0 ||
-        (state.phase === "turn" && state.players[state.turn]));
-    const value = notice || (timed ? secs + "s" : "");
-    if (value !== el.textContent) el.textContent = value;
-    el.style.setProperty("--time", secs * 8 + "deg");
-    el.classList.toggle("urgent", !!timed && secs <= 10 && !notice);
+    const timed = active && state.timed;
+    if (el.textContent !== notice) el.textContent = notice || "";
     el.classList.toggle("offline", !!notice);
+    let ring = root.querySelector(".seatClock");
+    if (!timed) return ring?.remove();
+    // Shared team responses appear on each eligible player's own portrait.
+    const actor = state.phase === "turn" ? state.turn :
+      state.ffa ? state.responder :
+      state.legal.includes("accept") ? state.me :
+      state.players.findIndex((player, i) => player && local(i) % 2 === 1);
+    const seat = local(actor);
+    const target = root.querySelector(seat ? ".p" + seat + " .face" : ".your-seat");
+    if (!target) return ring?.remove();
+    if (!ring) {
+      ring = document.createElement("em");
+      ring.className = "seatClock";
+      ring.setAttribute("role", "timer");
+    }
+    if (ring.parentNode !== target) target.append(ring);
+    const value = secs + tr("s","秒","s");
+    if (ring.textContent !== value) ring.textContent = value;
+    paintDecisionRing(ring, retryAt);
+    ring.classList.toggle("urgent", secs <= 10);
   }
   const crown =
     '<svg class="hosticon" viewBox="0 0 32 26" aria-hidden="true"><path fill="#ffd34b" stroke="#773b07" d="M4 20L1 5l9 6 6-10 6 10 9-6-3 15zm0 2h24v3H4z"/></svg>';
@@ -545,7 +558,7 @@ const online = (() => {
         ? text("Bots fill open seats. |空位由电脑补齐。|Robôs ocupam vagas. ")
         : "") +
       text(
-        "Auto-play after 45s.|45秒后自动出牌。|Jogada automática após 45 s.",
+        "45s: Play highest card or fold on a call.|45秒超时：自动出最大牌，遇到叫分则弃牌。|45 s: joga a maior carta ou foge se houver pedido.",
       ) +
       "</p>" +
       (go
@@ -695,7 +708,9 @@ const online = (() => {
       (end
         ? row(
             "Winning fold|弃牌决胜|Vitória por fuga",
-            end.p == null
+            end.p == null && s.timedOut?.length
+              ? text("Time expired|时间到|Tempo esgotado")
+              : end.p == null
               ? text("11-point hand|11分局|Mão de 11")
               : h.lineup[end.p] + " +" + end.stake,
           )
@@ -751,7 +766,7 @@ const online = (() => {
           soloColors[i] +
           '" class="' +
           (s.folded.includes(i) ? "folded" : "") +
-          '"><span>' +
+          '"><span><i class="seat-index">' + (i + 1) + '</i>' +
           (i === s.me ? text("You|你|Você") : label(i).split(" · ")[0]) +
           "</span><strong>" +
           s.score[i] +
@@ -770,6 +785,8 @@ const online = (() => {
         const i = s.tricks[k];
         if (i >= 0) {
           el.style.background = soloColors[i];
+          el.dataset.owner = "seat";
+          el.textContent = String(i + 1);
           el.setAttribute("aria-label", label(i));
         }
       });
@@ -1383,6 +1400,17 @@ const online = (() => {
     if(phase==="done"&&prev?.phase!=="done"&&(s.ffa?s.last.team===s.me:s.last.team===s.me%2)) finishFX.victory()
     if (s.ffa && s.folded.includes(s.me) && phase === "turn")
       message = text("Folded|已弃牌|Fora") + " · " + message;
+    if (s.timedOut?.length && s.number === prev?.number &&
+        s.timedOut.length > (prev.timedOut?.length || 0)) {
+      const who = s.timedOut.at(-1);
+      const toast = document.createElement("span");
+      toast.className = "foldNotice";
+      toast.setAttribute("role","status");
+      toast.textContent = (who === s.me ? tr("You","你","Você") : label(who)) +
+        tr(" · Time up · Folded"," · 超时弃牌"," · Tempo esgotado · Fugiu");
+      root.append(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
     display(message, controls, active);
     if (s.ffa) soloBoard(s);
     wait = mine;

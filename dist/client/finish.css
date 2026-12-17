@@ -502,16 +502,16 @@ footer .icon {
 /* Keep action meaning independent of language and layout. */
 :root {
   --navy: linear-gradient(#17516a, #103b55 52%, #072b44);
-  --aqua: linear-gradient(#37decf, #00bdb5 47%, #00878a 51%, #006570);
-  --accept: linear-gradient(#65eeb0, #16c784 47%, #079960 52%, #00714d);
-  --risk: linear-gradient(#ed6474, #d94355 48%, #b42c45 52%, #91243d);
-  --call: linear-gradient(#ffb446, #ff791f 48%, #ee5a0b 51%, #cb4306);
-  --six: linear-gradient(#ff9a59, #ff572f 48%, #d53713 51%, #a9250b);
-  --nine: linear-gradient(#ff6a89, #eb1744 48%, #c50d3a 51%, #8a0b33);
-  --twelve: linear-gradient(#be88ff, #8940dd 48%, #682aaa 51%, #43116f);
+  --aqua: linear-gradient(#169c9e, #006f77 22%, #00636e 76%, #004956);
+  --accept: linear-gradient(#22ae89, #007368 22%, #006054 76%, #004237);
+  --risk: linear-gradient(#e05a69, #b52a45 22%, #a3213e 76%, #781c33);
+  --call: linear-gradient(#ffc071, #ff922e 25%, #ff8315 78%, #db4a09);
+  --six: linear-gradient(#66c6ff, #0968ac 22%, #065690 76%, #053363);
+  --nine: linear-gradient(#88aaff, #3955d5 22%, #283eb1 76%, #182575);
+  --twelve: linear-gradient(#b18aef, #7634c1 22%, #682aaa 76%, #41106a);
 }
 #screen .passport {
-  border-color: #76c7ca99;
+  border-color: #76c7caaa;
   background: #062d46ed;
   box-shadow:
     inset 0 0.45cqw #ffffff30,
@@ -521,7 +521,7 @@ footer .icon {
   background: linear-gradient(#7afcc1, #16c784);
 }
 #screen .friends {
-  background: linear-gradient(#12b6b5, #008c93 50%, #006979);
+  background: var(--aqua);
   border-color: #7ceae6;
   box-shadow:
     inset 0 0.45cqw #fff5,
@@ -554,7 +554,7 @@ footer .icon {
     0 0.55cqw #006565;
 }
 .netmenu button.exitTable:not(.confirmExit) {
-  background: linear-gradient(#ce3749, #a11c36);
+  background: var(--risk);
   color: white;
   border-color: #ff9a9a;
   box-shadow:
@@ -615,12 +615,12 @@ button.bet3 {
 }
 button.bet6 {
   --surface: var(--six);
-  --trim: #ffb28b;
+  --trim: #99ddff; --base: #032c53; --shade: #03254b;
 }
 button.bet9 {
   --surface: var(--nine);
-  --trim: #ff99ae;
-  --base: #55071b;
+  --trim: #bacfff; --shade: #172363;
+  --base: #111955;
 }
 button.bet12 {
   --surface: var(--twelve);
@@ -794,13 +794,15 @@ dialog > button.dismiss::before {
   border-radius: 50%;
   border: 1.5px solid #ffda79;
   background: linear-gradient(#ed4854, #b51d38 60%, #94112b);
-  box-shadow: inset 0 1px #ffffff33, 0 2px #600e22;
+  box-shadow:
+    inset 0 1px #ffffff33,
+    0 2px #600e22;
 }
 dialog > .dismiss svg {
   grid-area: 1 / 1;
   position: relative;
-  width: calc(var(--close-size) * .5);
-  height: calc(var(--close-size) * .5);
+  width: calc(var(--close-size) * 0.5);
+  height: calc(var(--close-size) * 0.5);
 }
 /* Reserve matching gutters so title text stays on the dialog centerline. */
 dialog > h2 {
@@ -836,11 +838,13 @@ dialog > h2 > .title-pose {
 dialog:has(> .resumeGame) > h2 {
   margin-bottom: 2cqw;
 }
-dialog > .resumeGame {
+button.gold.resumeGame {
   min-height: 44px;
   background: linear-gradient(#fff4a8, #ffda49 48%, #ffc52e 52%, #ffad18);
   color: #562407;
   border: 0.55cqw solid #fff6ba;
+}
+dialog > .resumeGame {
   margin-bottom: 3.5cqw;
 }
 
@@ -865,4 +869,286 @@ dialog .netmenu .language.badge {
   .play::after {
     display: none;
   }
+}
+
+/* Keep the bright bevel away from the text band. */
+:root {
+  --deep: #08283d;
+  --raised: #103d54;
+  --touch: #17536b;
+  --paper: #fff9e8;
+  --copy: #f5fbff;
+  --felt: #075638;
+}
+#screen .friends,
+.netmenu button.inviteFriends.priority {
+  color: var(--copy);
+  text-shadow: 0 0.35cqw #003641;
+}
+#screen button.bet3 {
+  --ink: #371802;
+  --shade: #ffbe70;
+}
+#screen .actions button.bet12 {
+  --trim: #ffdf82;
+}
+#screen .lagoon {
+  backdrop-filter: saturate(0.88);
+  mask-image: linear-gradient(transparent, #000 28%);
+  background: linear-gradient(
+    transparent,
+    #01233773 30%,
+    #032337c4 65%,
+    #02182ceb
+  );
+}
+.lite #screen .lagoon {
+  backdrop-filter: none;
+}
+#screen .play {
+  background: linear-gradient(#fff4a8, #ffd545 44%, #ffc52e 56%, #ffac1d);
+  color: #562407;
+}
+#screen footer button {
+  background: linear-gradient(#103d54, #08283d);
+  border-color: #6795a6;
+}
+#screen .passport {
+  border-color: #63929e;
+}
+#screen .table {
+  box-shadow:
+    inset 0 6cqh 9cqw #08152c66,
+    inset 0 -8cqh 12cqw #00151b88;
+}
+.table:after {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #07563814 16%,
+    #01383151 72%,
+    #001d27a1
+  );
+  border-color: #ffeacc40;
+  box-shadow: inset 0 1.3cqw 4cqw #02261f55;
+}
+.table[data-level="3"] {
+  --rimLight: #ff8c2866;
+}
+.table[data-level="6"] {
+  --rimLight: #ff572f80;
+}
+.table[data-level="9"] {
+  --rimLight: #ff315699;
+}
+.table[data-level="12"] {
+  --rimLight: #a365efa1;
+}
+.table .lamps {
+  box-shadow: inset 0 0 11cqw var(--rimLight, transparent);
+  transition: box-shadow 0.38s;
+}
+.table:is(.critical, .matchPoint) .lamps {
+  box-shadow:
+    inset 0 0 11cqw var(--rimLight, #ffbc4366),
+    inset 0 -2cqw 6cqw #ffbc4355;
+}
+.table.matchPoint:after,
+.table[data-level="12"]:after {
+  border-color: #ffda84cf;
+  box-shadow: inset 0 1cqw 3cqw #ffc34a44;
+}
+.table.matchPoint ~ .score .board {
+  border-color: #ffdf89;
+  box-shadow: 0 0 2cqw #ffae5088;
+}
+.board:not(.individual) b {
+  background: linear-gradient(#007368, #034845);
+  color: #fff;
+}
+.board:not(.individual) b:last-child {
+  background: linear-gradient(#784167, #472c52);
+}
+.player:not(.active) .face:not([data-mood], .chatting) {
+  filter: saturate(0.91);
+}
+.pile .card {
+  box-shadow:
+    0 0.7cqw #bda884,
+    0 1.25cqw 1.6cqw #001e23a6;
+}
+.pile:has(.win) .card:not(.win) {
+  filter: saturate(0.68) brightness(0.89);
+}
+.pile .card.win {
+  outline: 0.55cqw solid #ffe181;
+}
+.pot .trick-dot {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  margin: 0.4cqw 0.22cqw 0;
+  font:
+    900 3.5cqw/1 system-ui,
+    sans-serif;
+  font-style: normal;
+  color: #061c2d;
+  text-shadow: none;
+  letter-spacing: 0;
+  border: 0.3cqw solid #e9dcb6;
+}
+.pot .trick-dot[data-owner="0"] {
+  background: #71ffcf;
+}
+.pot .trick-dot[data-owner="1"] {
+  background: #ff93a1;
+}
+.pot .trick-dot[data-owner="2"] {
+  background: var(--paper);
+}
+.pot .trick-dot[data-owner="seat"] {
+  font: 3.6cqw/1 L;
+}
+.individual .seat-index {
+  font: 3cqw/1 L;
+  display: inline-block;
+  padding: 0 0.6cqw;
+  margin-right: 0.6cqw;
+  border-radius: 0.65cqw;
+  color: #061c2d;
+  background: var(--seat);
+}
+.individual .folded .seat-index {
+  text-decoration: line-through;
+}
+dialog[open],
+dialog[open]:has(.tour, .finale, .lounge),
+dialog.swapInvite[open] {
+  background:
+    radial-gradient(ellipse at 50% -15%, #18556a, transparent 54%),
+    linear-gradient(#0d354c, var(--deep) 75%, #061f34);
+  box-shadow:
+    inset 0 0.6cqw #ffffff12,
+    inset 0 -1cqw 2cqw #01162844,
+    0 1.4cqw #021729,
+    0 4cqw 9cqw #00101e99;
+  color: var(--copy);
+}
+dialog[open]::backdrop {
+  background: #001323b8;
+}
+dialog[open] button.secondary:not(.wager, .danger),
+dialog .language.badge {
+  background: linear-gradient(var(--touch), var(--raised) 68%, #093146);
+  color: var(--copy);
+  border-color: #689dad;
+}
+dialog
+  :is(.spotlight, .invitation, .lesson-art, .xp, .highlights, .matchscore) {
+  background: linear-gradient(var(--raised), #092e43);
+  box-shadow:
+    inset 0 0.5cqw 1cqw #00192a66,
+    0 0.3cqw #b7f6ff26;
+}
+dialog .lesson-art :is(.card, .back) {
+  text-shadow: none;
+}
+dialog .squad:not(.each) {
+  --team: #93f8e5;
+  background: linear-gradient(#064b50, #052b39);
+  border-color: #42978e;
+}
+dialog .squad.rivals {
+  --team: #f5ccff;
+  background: linear-gradient(#503358, #2a213b);
+  border-color: #ac81b5;
+}
+dialog .roomcode {
+  color: var(--paper);
+}
+dialog .voted:not(.idle, .out) {
+  background: #007368;
+  color: white;
+  border-color: #91ffd7;
+}
+dialog .modePick button[aria-pressed="true"] {
+  background: linear-gradient(#6de8d9, #3cc6bf);
+  color: #032738;
+  box-shadow:
+    inset 0 0 0 0.5cqw #a7fff5,
+    0 0.5cqw #004f54;
+}
+dialog .modePick button[aria-pressed="true"]:before {
+  content: "✓ ";
+  font: bold 3.5cqw system-ui;
+}
+dialog .winnerTitle {
+  color: #ffe692;
+  filter: drop-shadow(0 0 1.4cqw #ffae3655);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog .winnerTitle {
+    animation: winLight 0.95s ease-out;
+  }
+  @keyframes winLight {
+    32% {
+      filter: drop-shadow(0 0 3cqw #ffa625);
+      color: #fff9d2;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .table .lamps {
+    transition: none;
+  }
+}
+dialog .teams div:last-child b,
+.matchintro:not(.individualIntro) > div:nth-of-type(2) {
+  color: #f5ccff;
+}
+.nettable .board.individual .folded {
+  opacity: 1;
+  filter: none;
+  color: #c6d6de;
+}
+.board.individual .folded span {
+  text-decoration: line-through;
+}
+.board.individual .folded .seat-index {
+  background: #bcd1d8;
+  text-decoration: none;
+}
+.board.individual .folded strong {
+  color: #d3dfe5;
+}
+/* Human decision clock. Keep its footprint clear of the hand and action row. */
+
+.clockPortrait {
+  position:relative; width:14cqw; aspect-ratio:1; margin:2cqw auto 3cqw;
+  border-radius:50%; background:#086567 url(poses.webp) 0 0/300% 300%;
+}
+:is(.decisionTimer,.seatClock) {
+  --ring:#65ffdc;
+  position:absolute; inset:-1.65cqw; border-radius:50%; pointer-events:none;
+  z-index:6; color:transparent; font-size:0;
+  box-shadow:0 0 0 .38cqw #032432,0 .6cqw 1.5cqw #001522aa;
+}
+.face > .seatClock { inset:-2cqw }
+:is(.decisionTimer,.seatClock)::before {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from var(--start,0deg),var(--ring) var(--time),#052831 0);
+  mask:radial-gradient(circle closest-side,transparent calc(100% - 1.1cqw),black calc(100% - 1cqw));
+}
+.your-seat > b { z-index:7 }
+:is(.decisionTimer,.seatClock).urgent {--ring:#ff795f}
+.foldNotice {
+  position:absolute;left:50%;top:31%;translate:-50% 0;z-index:21;
+  width:max-content;max-width:82%;text-align:center;pointer-events:none;
+  border:1px solid #ffbd99;color:white;background:#691932;
+  border-radius:3cqw;font:4cqw/1.2 L;padding:1.5cqw 3cqw
+}
+@media(prefers-reduced-motion:no-preference){
+ .decisionTimer.urgent,.seatClock.urgent{animation:timerAlert 1s ease-out infinite}
+ @keyframes timerAlert{0%{box-shadow:0 0 0 .65cqw #ff765fbb}80%,100%{box-shadow:0 0 0 1.6cqw transparent}}
 }
