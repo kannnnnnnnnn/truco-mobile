@@ -1,7 +1,7 @@
-const version = "truco-brasil-v75-spark";
+const version = "truco-brasil-v76-defeat";
 const files = [
   "./",
-  "index.html",
+  "index.html","sad-rezo.webp",
   "game.js","finish.css","finish.js","shore.mp3","stands.mp3","felt.mp3",
   "online.js",
   "wardrobe.webp",

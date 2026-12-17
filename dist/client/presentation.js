@@ -293,10 +293,14 @@ function markScore(team, done) {
     buzz(team ? 16 : [24, 50, 18]);
   }
 }
+function defeatPortrait() {
+  return '<img class="defeatPortrait" src="sad-rezo.webp" alt="' +
+    tr("Disappointed Rezonasaurus", "失落的雷佐龙", "Rezonasaurus triste") + '">';
+}
 function results(team) {
   const last =
     played.length === 4 ? topCards().filter((a) => a.p % 2 === team) : [];
-  const title = team ? "They take it" : "Victory!";
+  const title = team ? tr("Defeat", "落败", "Derrota") : "Victory!";
   const caption = team
     ? "Bia · We’ll get them next time!"
     : "Bia · We did it, partner!";
@@ -307,7 +311,7 @@ function results(team) {
     : "";
   const portrait = (n) => '<i class="podium who' + n + '"></i>';
   const faces = team
-    ? portrait(1) + '<span class="encourage"></span>' + portrait(3)
+    ? defeatPortrait()
     : portrait(2) +
       '<span class="champ" role="img" aria-label="Rezonasaur cheering"></span>';
   popup(
@@ -316,7 +320,7 @@ function results(team) {
       (team ? "loss" : "win-game") +
       '"><div class="winners">' +
       faces +
-      decisive +
+      (team ? "" : decisive) +
       '</div><div class="final-score">US <b>' +
       score[0] +
       "</b>–<b>" +
@@ -331,10 +335,7 @@ function results(team) {
       "</div>",
   );
   if (!team) {champion();finishFX.victory()}
-  else {
-    sequence($(".encourage"), "wink");
-    voice(6, 0, 10);
-  }
+
 }
 document.addEventListener("pointerdown", (event) => {
   const button = event.target.closest(".hand button");

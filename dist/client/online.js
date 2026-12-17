@@ -1396,7 +1396,8 @@ const online = (() => {
         }
         popup(
           t ? text("Defeat|惜败|Derrota") : text("Victory!|胜利！|Vitória!"),
-          '<div class="netmenu lounge"><div class="squads">' +
+          '<div class="netmenu lounge' + (t ? ' defeatRoom' : '') + '">' +
+            (t ? defeatPortrait() : "") + '<div class="squads">' +
             teams() +
             '</div><strong class="roomcode">' +
             (s.ffa ? "★ " + label(s.last.team) : score.join(" × ")) +
