@@ -58,7 +58,14 @@ function scheduleTrick(button, delay) {
   idleTrick = setTimeout(() => {
     if (!button.isConnected) return;
     if (document.hidden || modal.open) return scheduleTrick(button, 2000);
-    perform(button, button.idles++ % 2 ? "wink" : "toss");
+    const beat=button.idles++%5;
+    if(beat===2){
+      const fan=button.querySelector(".fan-cards")
+      fan.animate([{rotate:"0deg"},{rotate:"-8deg",translate:"0 -4%"},{rotate:"0deg"}],{duration:970,easing:"ease-in-out"})
+      for(const [i,c] of [...fan.children].entries())c.animate([{translate:"0 0"},{translate:"0 -10%"},{translate:"0 0"}],{duration:460,delay:i*140})
+      scheduleTrick(button,5200)
+    }else if(beat===4){welcomePose(button);scheduleTrick(button,6200)}
+    else perform(button,beat===1?"giggle":beat===3?"wink":"toss");
   }, delay);
 }
 let greetingPending = true;

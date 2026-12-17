@@ -144,6 +144,13 @@ function createMusic(context, output) {
       bus.gain.setTargetAtTime(levels[i], context.currentTime, 0.15),
     );
   }
+  function hush(){
+    if(current?.name!=="table"||document.hidden)return
+    const now=context.currentTime,g=current.lift.gain
+    g.cancelScheduledValues(now)
+    g.setTargetAtTime(.05,now,.055)
+    g.setTargetAtTime(1,now+.72,.28)
+  }
   function accent(amount) {
     if (!current || document.hidden) return;
     const now = context.currentTime;
@@ -225,7 +232,7 @@ function createMusic(context, output) {
   return {
     select,
     intensity,
-    accent,
+    accent,hush,
     duck(value) {
       speaking = value;
       mix();

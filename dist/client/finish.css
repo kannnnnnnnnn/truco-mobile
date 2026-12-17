@@ -1,0 +1,261 @@
+.coast,
+.coast i,
+.flare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.coast i {
+  background: var(--home-art, url(bay.webp)) center/100% 100%;
+  mask-image: radial-gradient(
+    ellipse 34% 21% at 0 0,
+    #000 43%,
+    transparent 100%
+  );
+  transform-origin: 0 0;
+  animation: breeze 7.4s ease-in-out infinite alternate;
+}
+.table .coast i {
+  background-image: url(sunset.webp);
+  opacity: 0.7;
+}
+.coast i:nth-child(2) {
+  mask-image: radial-gradient(ellipse 32% 22% at 100% 0, #000 50%, transparent);
+  transform-origin: 100% 0;
+  animation-duration: 5.9s;
+  animation-delay: -3s;
+}
+.coast span {
+  position: absolute;
+  top: 77%;
+  left: 2%;
+  width: 94%;
+  height: 20%;
+  background: repeating-linear-gradient(
+    177deg,
+    transparent 0 1.4cqw,
+    #fff9 1.5cqw,
+    transparent 1.85cqw 2.3cqw
+  );
+  mask-image: radial-gradient(ellipse 26% 46%, #000, transparent);
+  animation: ripple 6s infinite alternate ease-in-out;
+}
+.coast span:nth-last-child(2) {
+  animation-delay: -4s;
+  top: 72%;
+  left: 43%;
+}
+.coast span:last-child {
+  animation-delay: -2s;
+  left: -40%;
+}
+.table .coast span {
+  top: 14%;
+  height: 8%;
+  opacity: 0.45;
+}
+@keyframes breeze {
+  from {
+    transform: scale(1.003);
+  }
+  to {
+    transform: scale(1.044) skewX(-1deg);
+  }
+}
+@keyframes ripple {
+  from {
+    translate: -13% 1%;
+    opacity: 0.07;
+  }
+  55% {
+    opacity: 0.48;
+  }
+  to {
+    translate: 18% -3%;
+    opacity: 0.11;
+  }
+}
+.flare {
+  background:
+    radial-gradient(ellipse at 50% 42%, var(--flare), transparent 50%),
+    radial-gradient(ellipse at center, transparent 42%, #140425cc);
+}
+.feltRing {
+  position: absolute;
+  inset: 0;
+  border: 0.35cqw solid #fff1bb;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.matchintro .countIn {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  animation: none;
+}
+.countIn b {
+  grid-area: 1/1;
+  font: 9cqw L;
+  color: #fff5bf;
+  text-shadow: 0 0.6cqw #ae4a13;
+}
+.matchintro > div:nth-of-type(2) {
+  color: #ffb596;
+  --slide: 100%;
+  animation-delay: 0.14s;
+}
+.individualIntro > div:nth-of-type(2) {
+  color: #ffde81;
+}
+.spotlight {
+  position: relative;
+  padding: 2cqw 3cqw;
+  border-radius: 3.6cqw;
+  border: 0.4cqw solid #eec367;
+  background: linear-gradient(112deg, #103f50, #072530);
+  color: white;
+  font: 4cqw L;
+  margin: 1cqw 0;
+  text-shadow: 0 0.4cqw #002233;
+}
+.spotlight > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.spotlight strong {
+  font: 4.1cqw L;
+  text-align: left;
+  color: #ffdf88;
+  overflow-wrap: anywhere;
+}
+.spotlight span {
+  white-space: nowrap;
+  font: 4cqw L;
+}
+.spotlight b {
+  font: 5cqw L;
+  color: #78ffda;
+  display: inline-block;
+}
+.spotlight summary {
+  cursor: pointer;
+  padding: 2cqw 0 1cqw;
+  color: #9cffe9;
+  list-style: none;
+  font: 4cqw L;
+  min-height: 10cqw;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.spotlight summary::-webkit-details-marker {
+  display: none;
+}
+.spotlight > i {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  color: #ffe384;
+  pointer-events: none;
+}
+.recards {
+  display: flex;
+  gap: 2cqw;
+  justify-content: center;
+  padding: 2cqw 0;
+}
+.recards > div {
+  width: 16cqw;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2cqw;
+}
+.recards .card {
+  --w: 14cqw;
+  text-shadow: none;
+}
+.recards small {
+  max-width: 16cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: white;
+  font: 3.5cqw L;
+}
+.acePlay .card {
+  outline: 0.7cqw solid #ffdc53;
+  box-shadow: 0 0 3cqw #ffe252;
+}
+.acePlay small {
+  color: #ffdc53;
+}
+.finale .winners {
+  margin: 2cqw 0;
+}
+dialog:has(.spotlight) {
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight b {
+    animation: tallyUp 0.45s 0.15s both;
+  }
+  .spotlight strong {
+    animation: champUp 0.44s both;
+  }
+  @keyframes tallyUp {
+    from {
+      scale: 0.45;
+      opacity: 0;
+    }
+    70% {
+      scale: 1.19;
+    }
+  }
+  @keyframes champUp {
+    from {
+      translate: -4% 0;
+      opacity: 0;
+    }
+  }
+  button:active:not(.mascot, .hand button) {
+    transition-duration: 55ms;
+  }
+  .lounge .arrived .seatpic {
+    animation: takeSeat 0.44s cubic-bezier(0.2, 0.72, 0.26, 1.28);
+  }
+  .your-seat[data-reaction="giggle"] div {
+    animation: chuckle 0.46s ease-out;
+  }
+  @keyframes chuckle {
+    30% {
+      rotate: 7deg;
+      translate: 0 -6%;
+    }
+    65% {
+      rotate: -5deg;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coast,
+  .flare {
+    display: none;
+  }
+}
+.lite .raise-scene,
+.lite dialog::backdrop {
+  backdrop-filter: none;
+}
+.lite .matchintro,
+.lite .seatpic {
+  filter: none;
+}

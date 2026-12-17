@@ -30,6 +30,7 @@ for (const key of Object.keys(volumes)) {
     volumes[key] = Number(stored);
 }
 function syncMusic() {
+  finishFX.mix();
   music?.select(sound && volumes.music ? scene : "");
 }
 function setVolume(input) {
@@ -59,7 +60,7 @@ function mixerPanel() {
   popup(
     "Audio",
     (sound ? "" : "Master sound is muted") +
-      rows +
+      rows + finishFX.hapticButton()+
       btn("Back", "pauseGame()", "gold"),
   );
 }
@@ -69,12 +70,14 @@ function audition(key) {
 }
 function unlock() {
   if (!sound) return;
+  if(ctx)finishFX.audioStart();
   if (ctx) {
     if (ctx.state !== "running") ctx.resume();
     return;
   }
   ctx = new AudioContext();
   channels = createMixer(ctx, volumes);
+  finishFX.audioStart();
   cardSounds = createCardSounds(ctx, channels.effects);
   music = createMusic(ctx, channels.music);
   syncMusic();
@@ -344,6 +347,7 @@ function home() {
     btn(icon("book") + " How to play", "howToPlay()", "") +
     btn(icon("cup") + " Stats", "historyView()", "") +
     "</footer>";
+  finishFX.scenery(root);
   decorateHome();
   root.insertAdjacentHTML("beforeend", tourDock());
 }
@@ -442,6 +446,7 @@ const amounts = [1, 3, 6, 9, 12],
   raise = () => amounts[amounts.indexOf(stake) + 1],
   callName = () => (stake === 1 ? "TRUCO!" : raise() + "!");
 function start(forcePractice = false) {
+  finishFX.reset();
   source?.stop();
   teaching = forcePractice || localStorage.trucoTutorial !== "done";
   if (!teaching) beginTourMatch();
@@ -462,6 +467,7 @@ function strength(p) {
   return hands[p].reduce((v, c) => v + Math.max(0, power(c) - 5), 0);
 }
 function deal() {
+  finishFX.newHand();
   handNo++;
   let d = Array.from({ length: 40 }, (_, i) => i);
   for (let i = 39; i; i--) {
@@ -741,10 +747,11 @@ function play(i) {
   }
   played.push({ p, c });
   followCard(p);
-  cue("play", quietMotion.matches ? 0 : 38);
+  cue("play", quietMotion.matches ? 0 : 55);
   $(".pile").insertAdjacentHTML("beforeend", card(c, "c" + p));
   let el = $(".c" + p);
   fly(el, origin, p !== 0 || blind, 0, 420);
+  if(played.length===3 && (tricks.length||stake>=3)){music?.hush();finishFX.tension()}
   if (played.length < 4) {
     turn = (turn + 1) % 4;
     next();
@@ -767,6 +774,7 @@ function resolveTrick() {
   if (best.some((a) => a.p % 2 !== team)) team = 2;
   else leader = best[0].p;
   tricks.push(team);
+  if(team!==2)finishFX.remember(played,best[0]);
   tourTrick(team);
   seatReaction(["cheer", "miss", "draw"][team]);
   if (team !== 2)
@@ -829,6 +837,8 @@ function resolveTrick() {
 function end(team, msg) {
   if (team !== 2) score[team] += stake;
   let done = score[team] >= 12;
+  finishFX.tally({number:handNo,last:{team},stake,fold:!!msg});
+
   markScore(team, done);
   display(msg || ["We won the hand!", "They won the hand", "Hand tied"][team]);
   if (done) {
@@ -840,7 +850,7 @@ function end(team, msg) {
   resultReactions(team, done ? 3200 : 1550);
   if (done) voice(team ? 10 : 9, 2);
   else if (run?.highlight === 2) {
-    seatReaction("cheer");
+    seatReaction("giggle");
     if (run.bluffs % 2) voice(6, 0, 5);
     else voice(7, 2, 11);
   } else if (run?.highlight === 1) voice(7, 2, 12);
@@ -860,7 +870,7 @@ function portrait(p) {
 }
 function celebrate() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for (let i = 0; i < 65; i++) {
+  for (let i = 0; i < (finishFX.light?18:65); i++) {
     let bit = document.createElement("span");
     bit.className = "confetti";
     bit.style.cssText =
@@ -911,17 +921,19 @@ function distance(el, from) {
   ];
 }
 function fly(el, origin, flip, delay, duration) {
+  if(quietMotion.matches && el.closest(".pile"))finishFX.flight(el,0,0,0,0);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const [x, y] = distance(el, origin);
+  finishFX.flight(el,x,y,delay,duration);
   const start = origin.width / el.offsetWidth;
   const path = [
     { translate: x + "px " + y + "px", scale: start, opacity: delay ? 0 : 1 },
     {
       translate:
         x * 0.58 +
-        (x >= 0 ? 1 : -1) * Math.min(22, Math.abs(y) * 0.15) +
+        (x >= 0 ? 1 : -1) * Math.min(root.clientWidth*.105, Math.abs(y) * 0.23) +
         "px " +
-        (y * 0.58 - 27) +
+        (y * 0.58 - Math.min(52,Math.hypot(x,y)*.19)) +
         "px",
       scale: (start + 1) / 2 + 0.14,
       opacity: 1,
@@ -952,6 +964,7 @@ function fly(el, origin, flip, delay, duration) {
     );
   if (el.closest(".pile")) {
     el.classList.add("landing");
+    if(!finishFX.light)
     motion(
       el,
       [

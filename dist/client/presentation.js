@@ -40,7 +40,7 @@ function buzz(length) {
     volumes.effects &&
     sound
   )
-    navigator.vibrate?.(length);
+    if(localStorage.trucoBuzz!=="off")navigator.vibrate?.(length);
 }
 function decorateHome() {
   sting?.stop();
@@ -57,6 +57,7 @@ function setupTable() {
   );
   table.innerHTML =
     '<div class="lamps"></div><div class="seal"><b>♣</b>TRUCO<br><small>★ BRAZIL ★</small></div>';
+  finishFX.scenery(table);
   for (const num of $(".board").querySelectorAll("b")) num.className = "digit";
 }
 function setMood(level) {
@@ -167,7 +168,7 @@ function raiseShow(level, p) {
     const sparks = document.createElement("aside");
     sparks.setAttribute("aria-hidden", "true");
     sparks.innerHTML = Array.from(
-      { length: 18 + tier * 8 },
+      { length: quietMotion.matches?0:finishFX.light?8:18 + tier * 8 },
       (_, i) =>
         '<i style="--angle:' +
         (i * 360) / (18 + tier * 8) +
@@ -178,9 +179,10 @@ function raiseShow(level, p) {
     el.append(sparks);
   }
   root.append(el);
+  finishFX.showdown(tier,el);
   motion(
     $(".table"),
-    [{ scale: 1 }, { scale: 1.07 }, { scale: 1 }],
+    [{ scale: 1 }, { scale: 1.035+tier*.019 }, { scale: 1 }],
     820,
     0,
     "none",
@@ -321,13 +323,13 @@ function results(team) {
       "</b> THEM</div><p>" +
       caption +
       "</p>" +
-      recap() +
+      finishFX.recap() + recap() +
       (team ? "" : btn(nextLabel(), "advanceTour()", "gold")) +
       btn("Rematch", "start()", team ? "gold" : "secondary") +
       btn("Home", "home()") +
       "</div>",
   );
-  if (!team) champion();
+  if (!team) {champion();finishFX.victory()}
   else {
     sequence($(".encourage"), "wink");
     voice(6, 0, 10);

@@ -1,8 +1,8 @@
-const version = "truco-brasil-v52-native-raises";
+const version = "truco-brasil-v53-coast";
 const files = [
   "./",
   "index.html",
-  "game.js",
+  "game.js","finish.css","finish.js","shore.mp3","stands.mp3","felt.mp3",
   "online.js",
   "wardrobe.webp",
   "online.css",

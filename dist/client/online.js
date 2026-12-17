@@ -609,6 +609,7 @@ const online = (() => {
       el.classList.add("individualIntro");
     }
     root.append(el);
+    finishFX.count(el,state.ms-1750);
     cue("flip");
     clearTimeout(introTimer);
     introTimer = setTimeout(() => el.remove(), Math.max(100, state.ms - 1750));
@@ -689,16 +690,9 @@ const online = (() => {
     if (!h) return "";
     const row = (title, value) =>
       "<div><span>" + text(title) + "</span><b>" + value + "</b></div>";
-    const winner = h.mvps?.map((i) => h.lineup[i]).join(" · ");
     let end = h.final;
     return (
       '<section class="highlights">' +
-      (winner
-        ? row(
-            "MVP · tricks|最佳 · 赢墩|MVP · rodadas",
-            winner + " × " + Math.max(...h.wins),
-          )
-        : "") +
       (end
         ? row(
             "Winning fold|弃牌决胜|Vitória por fuga",
@@ -706,15 +700,7 @@ const online = (() => {
               ? text("11-point hand|11分局|Mão de 11")
               : h.lineup[end.p] + " +" + end.stake,
           )
-        : h.card
-          ? row(
-              "Decisive card|决胜牌|Carta decisiva",
-              h.lineup[h.card.p] +
-                " · " +
-                ranks[h.card.c >> 2] +
-                suits[h.card.c % 4],
-            )
-          : "") +
+        : "") +
       row(
         "Biggest bluff|最大诈唬|Maior blefe",
         h.bluff ? h.lineup[h.bluff.p] + " · " + h.bluff.level : "—",
@@ -937,6 +923,7 @@ const online = (() => {
         leaveButton() +
         "</div>",
     );
+    finishFX.lobby(prev,s);
     if (s.swap?.to === s.me) return incomingSwap(s);
     for (const spot of modal.querySelectorAll(".seatcard")) {
       const i = +spot.dataset.seat;
@@ -1024,7 +1011,7 @@ const online = (() => {
           "modal.close()",
           "gold",
         ) +
-        leaveButton() +
+        finishFX.hapticButton()+leaveButton() +
         '<div id="neterror"></div></div>',
     );
   }
@@ -1084,6 +1071,9 @@ const online = (() => {
     const s = state,
       phase = s.phase;
     if (phase === "lobby") return lobby(prev);
+    if(!prev||prev.phase==="lobby"||prev.phase==="done"&&phase!=="done")finishFX.reset()
+    if(prev?.number!==s.number)finishFX.newHand()
+    if(phase==="hand"||phase==="done")finishFX.tally(s)
     if (
       !prev ||
       prev.phase === "lobby" ||
@@ -1108,6 +1098,12 @@ const online = (() => {
       : [s.score[s.me % 2], s.score[1 - (s.me % 2)]];
     stake = s.stake;
     vira = s.vira;
+    if(phase==="trick"&&prev?.phase!=="trick"){
+     const best=s.played.filter(a=>s.played.every(b=>power(a.c)>=power(b.c)))
+     const won=s.tricks.at(-1)
+     if(best.length&&won!==(s.ffa?-1:2))finishFX.remember(s.played,best[0])
+    }
+
     blind = s.blind;
     locked = !s.ffa && score.includes(11);
     tricks = s.ffa
@@ -1242,6 +1238,7 @@ const online = (() => {
     }
     if (fresh || !played.length || s.played.length !== prev.played.length) {
       $(".pile").innerHTML = played.map((x) => card(x.c, "c" + x.p)).join("");
+      if(s.played.length===3-(s.folded?.length||0) && phase==="turn" && (stake>=3||tricks.length)){music?.hush();finishFX.tension()}
       if (from) {
         let last = played.at(-1);
         cue("play");
@@ -1356,6 +1353,7 @@ const online = (() => {
             " +" +
             stake;
       if (s.ffa && t !== 2) message = label(s.last.team) + " +" + stake;
+      if(!t && s.last.reason==="fold" && prev?.phase==="offer")seatReaction("giggle")
       if (phase === "done") {
         if (prev?.phase !== "done") {
           hit(t ? "defeat" : "victory");
@@ -1368,7 +1366,7 @@ const online = (() => {
             '</div><strong class="roomcode">' +
             (s.ffa ? "★ " + label(s.last.team) : score.join(" × ")) +
             "</strong>" +
-            highlights(s) +
+            finishFX.recap(s) + highlights(s) +
             "<p>" +
             text("Rematch|再来一局|Revanche") +
             " · " +
@@ -1386,6 +1384,7 @@ const online = (() => {
         );
       }
     }
+    if(phase==="done"&&prev?.phase!=="done"&&(s.ffa?s.last.team===s.me:s.last.team===s.me%2)) finishFX.victory()
     if (s.ffa && s.folded.includes(s.me) && phase === "turn")
       message = text("Folded|已弃牌|Fora") + " · " + message;
     display(message, controls, active);
