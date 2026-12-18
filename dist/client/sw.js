@@ -1,7 +1,8 @@
-const version = "truco-brasil-v76-defeat";
+const version = "truco-brasil-v81-teal-rematch";
 const files = [
   "./",
-  "index.html","sad-rezo.webp",
+  "index.html","finale.js","trophy.webp",
+  ...["en","zh","pt"].flatMap(l=>Array.from({length:9},(_,i)=>"audio/final-"+l+i+".mp3")),"sad-rezo.webp",
   "game.js","finish.css","finish.js","shore.mp3","stands.mp3","felt.mp3",
   "online.js",
   "wardrobe.webp",

@@ -298,44 +298,10 @@ function defeatPortrait() {
     tr("Disappointed Rezonasaurus", "失落的雷佐龙", "Rezonasaurus triste") + '">';
 }
 function results(team) {
-  const last =
-    played.length === 4 ? topCards().filter((a) => a.p % 2 === team) : [];
-  const title = team ? tr("Defeat", "落败", "Derrota") : "Victory!";
-  const caption = team
-    ? "Bia · We’ll get them next time!"
-    : "Bia · We did it, partner!";
-  const decisive = last.length
-    ? '<div class="last-cards">' +
-      last.map((a) => card(a.c)).join("") +
-      "</div>"
-    : "";
-  const portrait = (n) => '<i class="podium who' + n + '"></i>';
-  const faces = team
-    ? defeatPortrait()
-    : portrait(2) +
-      '<span class="champ" role="img" aria-label="Rezonasaur cheering"></span>';
-  popup(
-    title,
-    '<div class="finale ' +
-      (team ? "loss" : "win-game") +
-      '"><div class="winners">' +
-      faces +
-      (team ? "" : decisive) +
-      '</div><div class="final-score">US <b>' +
-      score[0] +
-      "</b>–<b>" +
-      score[1] +
-      "</b> THEM</div><p>" +
-      caption +
-      "</p>" +
-      finishFX.recap() + recap() +
-      (team ? "" : btn(nextLabel(), "advanceTour()", "gold")) +
-      btn("Rematch", "start()", team ? "gold" : "secondary") +
-      btn("Home", "home()") +
-      "</div>",
-  );
-  if (!team) {champion();finishFX.victory()}
-
+  podium.present(team,
+    (team ? "" : btn(nextLabel(), "advanceTour()", "gold")) +
+    podium.rematch("start()", team ? "gold" : "secondary") +
+    btn("Home", "home()"));
 }
 document.addEventListener("pointerdown", (event) => {
   const button = event.target.closest(".hand button");

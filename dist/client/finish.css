@@ -1231,3 +1231,200 @@ dialog[open] :is(.loss,.defeatRoom) .spotlight {background:#1c2e4b;border-color:
   .loss .defeatPortrait {width:34cqw}
   .defeatRoom .defeatPortrait {width:21cqw}
 }
+
+/* Match results: keep the score and the mascot in one sight line. */
+dialog[open]:has(.finale) {
+  --accent:#ffdd83; --line:#548d91; --panel:#073444;
+  width:94cqw; max-height:94dvh; padding:3.5cqw 4cqw 4cqw;
+  border:.55cqw solid var(--accent); border-radius:6cqw;
+  background:
+    radial-gradient(ellipse 33cqw 27cqw at 50% 26cqw,#ffdb7590,transparent 29cqw),
+    linear-gradient(transparent 23cqw,#052938 47cqw),
+    repeating-conic-gradient(from 4deg at 50% 26cqw,#fff2bd12 0deg 7deg,transparent 8deg 17deg),
+    #075751;
+  box-shadow:inset 0 0 0 .7cqw #0015234d,0 3cqw 10cqw #00122388;
+}
+dialog[open]:has(.finale.loss) {
+  --accent:#ffb6af; --line:#546888; --panel:#192d4a;
+  background:radial-gradient(ellipse at 50% 24cqw,#354562,transparent 42cqw),#101d36;
+  border-color:#8296bb;
+}
+dialog[open]:has(.finale)>h2 {
+  display:flex; align-items:center;justify-content:center; gap:3cqw;
+  color:var(--accent);font-size:9cqw;line-height:1.08;
+  margin:0 auto 1cqw; padding:0; text-shadow:0 .7cqw #401b29,0 1cqw 2cqw #020715aa;
+}
+dialog[open]:has(.finale)>h2:before,dialog[open]:has(.finale)>h2:after {
+  content:""; width:15cqw; height:2.1cqw;
+  background:var(--accent); clip-path:polygon(0 50%,82% 37%,91% 0,100% 50%,91% 100%,82% 63%);
+}
+dialog[open]:has(.finale)>h2:after {scale:-1 1}
+.resultScene {display:grid;grid-template-columns:1fr 44cqw 1fr;align-items:center;justify-items:center;height:30cqw}
+.resultScene .champ {display:block;position:relative;width:45cqw;aspect-ratio:1.5;filter:drop-shadow(0 0 2.5cqw #ffcc6e90)}
+.resultScene .defeatPortrait {width:42cqw}
+.sideScore {text-align:center;color:#e0edff;text-shadow:0 .6cqw 1cqw #020819;line-height:1}
+.sideScore small {display:block;font:3.6cqw L;letter-spacing:.15cqw}
+.sideScore b {display:block;font:11.6cqw/1.05 L}
+.leading {color:var(--accent)}
+.leading b {font-size:13cqw}
+.finale p.partnerLine {display:flex;align-items:center;justify-content:center;gap:1.7cqw;font-size:3.75cqw;margin:1cqw 0 2.4cqw}
+.partnerLine i {display:block;width:7cqw;aspect-ratio:1;border-radius:50%;background:url(players.webp) 100% 0/200% 200%;border:.4cqw solid var(--line)}
+dialog[open] .finale .spotlight {background:var(--panel);border:.35cqw solid var(--line);padding:2cqw 3cqw;border-radius:3.5cqw}
+.finale .spotlight details {border-top:1px solid #cceeff30;margin-top:1.4cqw}
+.finale .spotlight summary {min-height:44px;padding:0;font-size:4.25cqw}
+.finale .recap {margin:1.8cqw 0;background:#03152680;padding:1.8cqw 2cqw}
+.finale .recap section {margin:.65cqw 0 2cqw}
+.finale .recap section span+span {border-left:1px solid #c6ebff30}
+.finale .recap section span {font-size:3.35cqw}
+.finale .recap section b {font-size:5.5cqw}
+.resultXP {display:flex;gap:2cqw;align-items:center;font-size:3.55cqw;color:#ffe599;padding:1.5cqw .7cqw 0;border-top:1px solid #c6ebff26}
+.resultXP progress {flex:1;width:0;height:1.65cqw;appearance:none;border:none}
+.resultXP progress::-webkit-progress-bar {background:#324964;border-radius:2cqw}
+.resultXP progress::-webkit-progress-value {background:linear-gradient(90deg,#ffac27,#ffec88);border-radius:2cqw}
+.resultXP small {color:#dbebff;padding:0;font-variant-numeric:tabular-nums}
+.resultButtons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6cqw;margin-top:2.5cqw}
+dialog[open] .finale .resultButtons button {
+  display:flex;align-items:center;justify-content:center;gap:1.2cqw;
+  box-sizing:border-box;width:100%;min-width:0;height:max(44px,12cqw);min-height:0;
+  margin:0;padding:0 1cqw;font:4.3cqw/1 L;border-radius:4.5cqw;
+}
+dialog[open] .finale .resultButtons .gold:not(.rematchAction) {grid-column:1/-1;font-size:5.4cqw}
+.resultButtons button svg {width:4.8cqw;height:4.8cqw;flex:none;pointer-events:none}
+@media(max-height:680px){
+  dialog[open]:has(.finale){padding-block:2.5cqw 3.2cqw}
+  .resultScene {height:23cqw;grid-template-columns:1fr 35cqw 1fr}
+  .resultScene :is(.champ,.defeatPortrait){width:34cqw}
+  .finale .recap {margin:1cqw 0;padding-block:1cqw}
+  .finale .resultButtons {margin-top:1.5cqw;gap:2cqw}
+}
+@media(prefers-reduced-motion:no-preference){
+  .win-game .leading b {animation:score-bounce .55s ease-out}
+  .resultXP progress::-webkit-progress-value {transform-origin:left;animation:xpArrival .6s .18s backwards}
+  @keyframes xpArrival {from{transform:scaleX(0)}}
+}
+dialog:has(.finale)>h2:focus {outline:none}
+
+/* Portrait end-of-match presentation */
+dialog[open]:has(.finale) {--metal:#ffe076;--shadow:#9d450d;--team:#ffdf91;--shine:#fff8bd}
+dialog[open]:has(.finale.loss) {--metal:#b5d4ff;--shadow:#445a8c;--shine:#f4fcff;--team:#c3d7ff;
+  background:radial-gradient(ellipse 52cqw 64cqw at 50% 0,#53608c,transparent 48cqw),linear-gradient(#121e39,#161831)}
+dialog[open]:has(.finale)>h2 {animation:none;text-shadow:none;position:relative;z-index:1}
+dialog[open]:has(.finale)>h2:before,dialog[open]:has(.finale)>h2:after {flex:1;max-width:15cqw;background:var(--metal)}
+.medallion {position:relative;font:9.2cqw/1.18 L;letter-spacing:.06cqw;
+  background:linear-gradient(115deg,transparent 39%,white 48%,transparent 56%) 120% 0/300% 100% no-repeat,
+  linear-gradient(var(--shine) 18%,var(--metal) 52%,var(--shine) 54%,var(--metal) 74%,var(--shadow));
+  background-clip:text;color:transparent;filter:drop-shadow(0 .55cqw var(--shadow)) drop-shadow(0 .55cqw #05142c) drop-shadow(0 .8cqw .75cqw #05121a99)}
+.medallion.long {font-size:7.3cqw}
+.mvpPic:before {content:"";position:absolute;right:-2cqw;top:-.8cqw;
+  width:4.6cqw;height:3.5cqw;rotate:18deg;background:linear-gradient(#fff5ac,#ffb71d);
+  clip-path:polygon(0 12%,28% 48%,50% 0,73% 48%,100% 12%,86% 100%,14% 100%)}
+dialog:has(.loss) .medallion:after {content:"";position:absolute;inset:15% 0 10%;background:#30426c99;clip-path:polygon(40% 0,44% 42%,41% 49%,45% 86%,42% 50%,45% 42%)}
+.resultScene,.heroArt,.resultXP,.mvpPic {position:relative}
+.heroArt {width:100%;height:100%;min-height:0;display:grid;place-items:center}
+.heroArt img,.resultScene .heroArt .defeatPortrait {width:100%;height:100%;position:absolute;object-fit:contain;animation:none;filter:drop-shadow(0 1cqw 2cqw #0004)}
+.win-game .heroArt img {filter:drop-shadow(0 0 2cqw #ffdc7877)}
+.tear {position:absolute;width:4%;height:10%;left:42%;top:52%;border-radius:100% 0 100% 100%;rotate:-28deg;background:linear-gradient(130deg,#fff,#45aaf5);opacity:0}
+.finale .seatpic {width:8cqw;height:8cqw;border-width:.4cqw;flex:none}
+.sideScore>div {display:flex;justify-content:center;margin:.6cqw 0}
+.sideScore .seatpic+.seatpic {margin-left:-1cqw}
+.sideScore:not(.leading) .seatpic,.individualResult>div:not(.leading) .seatpic {filter:saturate(.5) brightness(.84)}
+.sideScore.leading b,.individualResult .leading b {color:var(--metal);text-shadow:0 .65cqw var(--shadow),0 1.2cqw 1cqw #001528}
+.squad4 .resultScene {display:flex;gap:1cqw}
+.squad4 .heroArt {width:38%}
+.individualResult {flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
+.individualResult>div {display:grid;grid-template-columns:8cqw 1fr;align-items:center;background:#05142a80;border-radius:3cqw;padding:.8cqw}
+.individualResult .seatpic {grid-row:1/3}
+.individualResult small {font:3.1cqw L;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.individualResult b {font:6cqw/1 L}
+.individualResult .leading {box-shadow:inset 0 0 0 .4cqw var(--metal)}
+.finale p.partnerLine {color:#fff9ee;line-height:1.15;margin:1.5cqw 0 2cqw}
+.hot {color:#ffe182;white-space:nowrap}
+dialog[open] .finale .spotlight {border-color:var(--metal);padding:1.6cqw 2.4cqw;
+  background:linear-gradient(115deg,#ffffff0f,transparent 55%),var(--panel);
+  box-shadow:inset 0 0 0 .6cqw #0002}
+.finale .spotlight>div {gap:1.4cqw}
+.finale .spotlight strong {font-size:3.65cqw;flex:1;color:var(--metal)}
+.mvpPic:before {z-index:1;right:-.4cqw;top:-1.9cqw}
+.miniPlay .card {--w:7.6cqw;position:relative;rotate:8deg;text-shadow:none;margin:0}
+.finale .spotlight details {border:none}
+dialog[open] .finale .spotlight summary {border:1px solid #53c5bf88;border-radius:2.5cqw;background:linear-gradient(#0b636b,#064452);color:#c2fff7;box-shadow:0 .45cqw #001e2c;font-size:3.9cqw}
+.finale .spotlight summary:active {transform:translateY(.4cqw)}
+.finale .glint {position:absolute;bottom:12%;font:4cqw L;pointer-events:none;opacity:0;filter:drop-shadow(0 0 .5cqw currentColor)}
+.loss .glint {font-size:2.8cqw;filter:hue-rotate(175deg)}
+.moment4 .glint {filter:hue-rotate(-30deg)}
+.finale .roomActions {align-items:center;gap:2cqw}
+.roomActions .voteCount {grid-column:1/-1;font:4cqw L;color:#b8e5f2}
+.finale .highlights {font-size:3.8cqw;margin:1cqw 0}
+.finale .rematchAction {position:relative;overflow:hidden;--halo:#ffd75c88}
+.finale .rematchAction.secondary {--halo:#6bfff580}
+.finale .rematchAction:after {content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff7,transparent 60%);translate:-105%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .medallion {animation:podiumLight 1.4s .55s both}
+  @keyframes podiumLight {to{background-position:-20% 0,0 0}}
+  .tear {animation:tearRoll 1.05s .94s}
+  @keyframes tearRoll {15%{opacity:.86}90%{opacity:.6;translate:-25% 190%}100%{opacity:0;translate:-25% 215%}}
+  .heroArt img {transform-origin:50% 95%;animation:heroIdle 3.7s 1.2s infinite ease-in-out}
+  @keyframes heroIdle {50%{transform:translateY(-1.6%) rotate(-1deg)}}
+  .finale .rematchAction:not(:disabled):not(:active) {animation:rematchGlow 3.5s 2s ease-in-out infinite}
+  .finale .rematchAction:not(:disabled):after {animation:rematchSweep 3.5s 2.6s ease-in-out infinite}
+  .finale .rematchAction:not(:disabled) svg {animation:rematchSpin 3.5s 2.34s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes rematchSweep {28%,100%{translate:105%}}
+  @keyframes rematchSpin {25%,100%{rotate:360deg}}
+  @keyframes rematchGlow {
+    0%,80%,100%{filter:drop-shadow(0 0 0 transparent)}
+    32%{filter:drop-shadow(0 0 1.55cqw var(--halo))}
+  }
+}
+@media(max-height:680px){
+  .sideScore b,.leading b {font-size:9cqw}
+  .finale .seatpic {width:6cqw;height:6cqw}
+  .individualResult>div {grid-template-columns:6cqw 1fr}
+  .individualResult b {font-size:5cqw}
+  .finale .spotlight strong {font-size:3.35cqw}
+  .miniPlay .card {--w:6cqw}
+  .finale .recap section b {font-size:4.6cqw}
+  .finale p.partnerLine {font-size:3.45cqw}
+}
+
+.finale .statArt {width:5cqw;height:5cqw;vertical-align:middle;margin-right:1cqw;filter:drop-shadow(0 .4cqw .35cqw #0006)}
+.finale .highlights .statArt {width:4.4cqw;height:4.4cqw}
+.finale .tossTile {position:absolute;left:47%;bottom:28%;width:5cqw;height:7cqw;background:#fff7e0;color:#cc2445;font:4cqw/7cqw L;border-radius:.7cqw;pointer-events:none;opacity:0;box-shadow:0 .5cqw 1cqw #0004}
+.finale .tossTile+.tossTile {color:#123449}
+.finale .sideScore .seatpic {transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){
+  .finale .sideScore.leading .seatpic {animation:crewCheer .54s 1.2s}
+  .finale .sideScore.leading .seatpic+.seatpic {animation-delay:1.32s}
+  @keyframes crewCheer {45%{translate:0 -14%;rotate:5deg}}
+  .resultScene .heroArt .defeatPortrait {animation:recover 2.5s .7s ease-in-out}
+  @keyframes recover {35%{translate:0 4%;rotate:-3deg}85%{translate:0 -2%;rotate:1deg}}
+}
+@media(max-height:680px){.finale .statArt {width:4cqw;height:4cqw}}
+
+
+dialog[open]:has(.finale) {overflow-x:hidden;overscroll-behavior:contain}
+.finale .playCaption {margin:2cqw auto 0;color:var(--metal);overflow-wrap:anywhere;font:3.6cqw L}
+.finale .resultScene {overflow:clip;overflow-clip-margin:3cqw}
+.finale .resultButtons .waiting {font:3.65cqw L;margin:0}
+.finale .spotlight .miniPlay {pointer-events:none}
+dialog[open]:has(.finale) .resultButtons .exitTable {
+  background:linear-gradient(#eb5464,#b12643 55%,#8d213a);
+  border:.4cqw solid #ff9fa8;box-shadow:inset 0 .5cqw #ffffff36,0 1cqw #59172f
+}
+dialog[open]:has(.finale) .resultButtons .rematchAction.gold {--base-edge:#994112}
+dialog[open]:has(.finale) .resultButtons .exitTable {--base-edge:#59172f}
+dialog[open]:has(.finale) .resultButtons :is(.rematchAction,.rematchAction+button):not(:active) {
+  box-shadow:inset 0 .5cqw #ffffff36,0 1cqw var(--base-edge,#001d2e);
+  border-width:.4cqw;
+}
+dialog[open] .finale .resultButtons .rematchAction.secondary {
+  --base-edge:#003d36;
+  background:linear-gradient(#139980,#006555 54%,#00473f);
+  border-color:#71ffcf;
+  color:white;
+  text-shadow:0 .45cqw #003932;
+}
+dialog[open] .finale .resultButtons .rematchAction + button:not(.exitTable) {
+  background:linear-gradient(#1c506a,#10334d 58%,#0a253c);
+  border-color:#6896ad;
+  color:#f1fbff;
+}

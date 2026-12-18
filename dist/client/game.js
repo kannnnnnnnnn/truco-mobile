@@ -972,13 +972,12 @@ function end(team, msg) {
   tourHand(team, msg, done);
   if (run?.highlight && !done) display(namesOfGoals()[run.highlight][0] + "!");
   resultReactions(team, done ? 3200 : 1550);
-  if (done) voice(team ? 10 : 9, 2);
-  else if (run?.highlight === 2) {
+  if (!done && run?.highlight === 2) {
     seatReaction("giggle");
     if (run.bluffs % 2) voice(6, 0, 5);
     else voice(7, 2, 11);
-  } else if (run?.highlight === 1) voice(7, 2, 12);
-  else if (!msg) commentOnResult(team, 7);
+  } else if (!done && run?.highlight === 1) voice(7, 2, 12);
+  else if (!done && !msg) commentOnResult(team, 7);
   later(
     () => {
       if (done) results(team);

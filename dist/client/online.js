@@ -705,6 +705,7 @@ const online = (() => {
     let end = h.final;
     return (
       '<section class="highlights">' +
+      row("Tricks won|赢墩|Rodadas vencidas",h.wins[s.me]) +
       (end
         ? row(
             "Winning fold|弃牌决胜|Vitória por fuga",
@@ -1080,6 +1081,12 @@ const online = (() => {
     box.showModal();
     cue("flip");
   }
+  function votesPanel(s) {
+    return '<div class="voteCount" aria-live="polite">'+
+      text("Rematch|再来一局|Revanche")+" · "+s.votes.length+" / "+s.players.filter(Boolean).length+"</div>"+
+      (!s.votes.includes(s.me)?podium.rematch("online.send('again')","gold"):
+        '<div class="waiting">'+text("Waiting for votes…|等待其他玩家…|Aguardando votos…")+"</div>")+leaveButton();
+  }
   let coveredCard;
   function draw(prev) {
     const s = state,
@@ -1088,6 +1095,10 @@ const online = (() => {
         prev?.number === s.number && prev.tricks.length === s.tricks.length) return;
     coveredCard = null;
     if (phase === "lobby") return lobby(prev);
+    if(phase==="done" && prev?.phase==="done" && modal.open && modal.querySelector(".roomActions")){
+      modal.querySelector(".roomActions").innerHTML=votesPanel(s);
+      return;
+    }
     if(!prev||prev.phase==="lobby"||prev.phase==="done"&&phase!=="done")finishFX.reset()
     if(prev?.number!==s.number)finishFX.newHand()
     if(phase==="hand"||phase==="done")finishFX.tally(s)
@@ -1390,37 +1401,16 @@ const online = (() => {
       if (s.ffa && t !== 2) message = label(s.last.team) + " +" + stake;
       if(!t && s.last.reason==="fold" && prev?.phase==="offer")seatReaction("giggle")
       if (phase === "done") {
-        if (prev?.phase !== "done") {
-          hit(t ? "defeat" : "victory");
-          if (!t) celebrate();
+        const modeKey="resultStreak."+code+"."+Number(!!s.ffa);
+        let streak=Number(sessionStorage[modeKey]||0);
+        if(prev && prev.phase!=="done") {
+          streak=t?0:streak+1;
+          sessionStorage[modeKey]=streak;
         }
-        popup(
-          t ? text("Defeat|惜败|Derrota") : text("Victory!|胜利！|Vitória!"),
-          '<div class="netmenu lounge' + (t ? ' defeatRoom' : '') + '">' +
-            (t ? defeatPortrait() : "") + '<div class="squads">' +
-            teams() +
-            '</div><strong class="roomcode">' +
-            (s.ffa ? "★ " + label(s.last.team) : score.join(" × ")) +
-            "</strong>" +
-            finishFX.recap(s) + highlights(s) +
-            "<p>" +
-            text("Rematch|再来一局|Revanche") +
-            " · " +
-            s.votes.length +
-            " / " +
-            s.players.filter(Boolean).length +
-            "</p>" +
-            (!s.votes.includes(s.me)
-              ? action("Rematch|再来一局|Revanche", "again", "gold")
-              : "<div class=waiting>" +
-                text("Waiting for votes…|等待其他玩家…|Aguardando votos…") +
-                "</div>") +
-            leaveButton() +
-            "</div>",
-        );
+        const pic=i=>s.players[i]?lookPic(i):'<i class="seatpic pic'+i+'"></i>';
+        podium.present(t,votesPanel(s),s,pic,highlights(s),streak,prev?.phase!=="done");
       }
     }
-    if(phase==="done"&&prev?.phase!=="done"&&(s.ffa?s.last.team===s.me:s.last.team===s.me%2)) finishFX.victory()
     if (s.ffa && s.folded.includes(s.me) && phase === "turn")
       message = text("Folded|已弃牌|Fora") + " · " + message;
     if (s.timedOut?.length && s.number === prev?.number &&

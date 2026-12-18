@@ -68,7 +68,7 @@ const finishFX = (() => {
     (e) => {
       const b = e.target.closest("button");
       if (b && !b.disabled && !b.closest(".swapInvite,.leavePrompt")) {
-        if (b.matches(".positive")) {
+        if (b.matches(".positive,.rematchAction")) {
           soundAt("felt", 0.19, 0, 1.18);
           soundAt("felt", 0.16, 0.075, 1.78);
           return;
@@ -391,13 +391,22 @@ const finishFX = (() => {
     if (w < 0 || (!s.ffa && w === 2)) return;
     history.push({ n: s.number, w, points: s.stake, fold: s.fold });
   }
-  function recap(s) {
+  function comeback(s) {
+    const mine=s ? (s.ffa?s.me:s.me%2):0;
+    const totals=(s?.score||score).slice();
+    for(const h of history.slice().reverse()){
+      totals[h.w]-=h.points;
+      if(Math.max(...totals)-totals[mine]>=6)return true;
+    }
+    return false;
+  }
+  function recap(s,pic) {
     const h = s?.highlights;
     const people = h?.lineup || names;
     const tied =
       h?.mvps ||
       won.flatMap((v, i) => (v && v === Math.max(...won) ? [i] : []));
-    const picked = h?.card || finalTrick?.winner;
+    const picked = h ? h.card : finalTrick?.winner;
     const fold = s ? s.last.reason === "fold" : history.at(-1)?.fold;
     const frames =
       fold || !picked
@@ -421,11 +430,14 @@ const finishFX = (() => {
         mvp +
         (count ? " × " + count : "")
       : tr("Final hand", "最后一局", "Mão final");
+    const actor=picked && (picked.p===(s?.me??0)?tr("You","你","Você"):people[picked.p]);
     const note = fold
       ? tr("Won by fold", "对手弃牌", "Vitória por fuga")
       : tr("Last trick", "决胜回放", "Rodada decisiva");
     return (
-      '<section class="spotlight"><div><strong>' +
+      '<section class="spotlight"><div>' +
+      (tied.length?'<div class="mvpPic">'+pic(tied[0])+'</div>':"")+
+      '<strong>' +
       headline +
       "</strong><span>" +
       Math.max(0, prior) +
@@ -433,14 +445,18 @@ const finishFX = (() => {
       (total - prior) +
       " = <b>" +
       total +
-      "</b></span></div>" +
+      "</b></span>" +
+      (frames.length?'<div class="miniPlay">'+card(picked.c)+'</div>':"")+
+      "</div>" +
       (frames.length
         ? '<details ontoggle="finishFX.replay(this)"><summary>▶ ' +
-          tr("Replay", "回放", "Rever") +
-          " · " +
+          (frames.length>1 ? tr("Watch final trick", "回放决胜墩", "Rever rodada final") :
+          tr("Winning card","获胜牌","Carta vencedora")) +
+          '</summary><div class="playCaption">'+
+          tr("Winning play","制胜一击","Jogada vencedora")+" · "+actor+" · "+
           ranks[picked.c >> 2] +
           suits[picked.c % 4] +
-          '</summary><div class="recards">' +
+          '</div><div class="recards">' +
           frames
             .map(
               (x) =>
@@ -454,7 +470,7 @@ const finishFX = (() => {
             )
             .join("") +
           "</div></details>"
-        : "<small>" + note + "</small>") +
+        : s?.highlights?.final ? "" : "<small>" + note + "</small>") +
       "</section>"
     );
   }
@@ -523,6 +539,7 @@ const finishFX = (() => {
     newHand,
     remember,
     tally,
+    comeback,
     recap,
     replay,
     victory,

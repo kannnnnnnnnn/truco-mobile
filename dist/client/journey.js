@@ -393,27 +393,28 @@ function recap() {
   return (
     '<div class="recap">' +
     (run.newMedals.length
-      ? '<div class="medal-note"><i class="wave-art" aria-hidden="true"></i>' +
+      ? '<div class="medal-note">' +
         tr("Achievements earned", "获得成就", "Conquistas obtidas") +
         " · " +
         run.newMedals.length +
         "</div>"
       : "") +
-    (run.best !== undefined
+    (run.best !== undefined && !run.newMedals.includes(run.best)
       ? "<strong>★ " + highlights[run.best][0] + "</strong>"
       : "") +
     "<section>" +
     summary
-      .map((v, i) => "<span><b>" + v + "</b>" + labels[i] + "</span>")
+      .map((v, i) => "<span><b>" + podium.statIcon(i) + v + "</b>" + labels[i] + "</span>")
       .join("") +
-    "</section><b>+" +
+    '</section><div class="resultXP"><b>★ +' +
     run.gain +
     " XP · " +
     tr("Level", "等级", "Nível") +
     " " +
     level() +
     (run.levelUp ? " ↑" : "") +
-    "</b>" +
+    '</b><progress max="100" value="' + (profile.xp % 100) +
+    '" aria-label="XP"></progress><small>' + (profile.xp % 100) + '/100</small></div>' +
     (run.nextCity
       ? '<div class="reward">' +
         tr("Unlocked", "已解锁", "Liberado") +
