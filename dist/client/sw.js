@@ -1,4 +1,4 @@
-const version = "truco-brasil-v81-teal-rematch";
+const version = "truco-brasil-v82-rematch-direction";
 const files = [
   "./",
   "index.html","finale.js","trophy.webp",

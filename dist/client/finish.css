@@ -1369,7 +1369,7 @@ dialog[open] .finale .spotlight summary {border:1px solid #53c5bf88;border-radiu
   .finale .rematchAction:not(:disabled):after {animation:rematchSweep 3.5s 2.6s ease-in-out infinite}
   .finale .rematchAction:not(:disabled) svg {animation:rematchSpin 3.5s 2.34s cubic-bezier(.4,0,.2,1) infinite}
   @keyframes rematchSweep {28%,100%{translate:105%}}
-  @keyframes rematchSpin {25%,100%{rotate:360deg}}
+  @keyframes rematchSpin {25%,100%{rotate:-360deg}}
   @keyframes rematchGlow {
     0%,80%,100%{filter:drop-shadow(0 0 0 transparent)}
     32%{filter:drop-shadow(0 0 1.55cqw var(--halo))}
